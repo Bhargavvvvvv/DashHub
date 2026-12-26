@@ -1,4 +1,4 @@
-const { html, hooks, live: state = window.DashHub.state, editing, now, registerWidget, Icon, run, guess, openSheet, t, Empty } = window.DashHub;
+const { html, hooks, live: state = window.DashHub.state, deck, editing, now, registerWidget, Icon, run, guess, openSheet, t, Empty } = window.DashHub;
 
 const clock = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0")}`;
 
@@ -12,6 +12,13 @@ function positionNow(m) {
 }
 
 const pin = (m, pos) => (override = { key: `${m.title}|${m.at}`, pos, at: now() });
+
+// How early the lyrics show on this screen. A screen that shows the pages of another machine has that machine in front of its name.
+function leadOf(m) {
+	const { all, screens = {} } = state.value.media_lead ?? {};
+	const name = deck.value?.layout_key ?? "";
+	return screens[name] ?? screens[name.split("/").pop()] ?? all ?? m.offset ?? 0.5;
+}
 
 // The player corrects its position by a few hundredths of a second: going back that little would put out a word and light it again.
 function forward(seen, m, lead) {
@@ -194,6 +201,7 @@ function Credit({ c }) {
 function Lines({ m, source, style }) {
 	const Dynamic = window.DashHub.dynamicLyrics;
 	const dynamic = style === "dynamic" && Boolean(Dynamic);
+	const lead = leadOf(m);
 	const url = source.lyrics?.(m);
 	const data = useLyrics(m, dynamic && url ? url + (url.includes("?") ? "&" : "?") + "style=dynamic" : url, dynamic);
 	if (dynamic && data.synced && data.lines.length) {
@@ -203,22 +211,22 @@ function Lines({ m, source, style }) {
 			source.localAudio && local?.playing && local.title === m.title && (local.artist || "") === (m.artist || "") && Math.abs(positionNow(local) - positionNow(m)) < 2.5;
 		return html`<${Dynamic}
 			data=${data}
-			position=${() => positionNow(m) + (m.offset ?? 0)}
+			position=${() => positionNow(m) + lead}
 			playing=${m.playing}
 			withAudio=${withAudio}
 			track=${track}
 			whole=${Boolean(m.whole)}
 			credit=${html`<${Credit} c=${data.credit} />`} />`;
 	}
-	return html`<${ClassicLines} m=${m} data=${data} style=${style} />`;
+	return html`<${ClassicLines} m=${m} data=${data} style=${style} early=${lead} />`;
 }
 
-function ClassicLines({ m, data, style }) {
+function ClassicLines({ m, data, style, early }) {
 	const box = hooks.useRef(null);
 	const inner = hooks.useRef(null);
 	const [, tick] = hooks.useState(0);
 	let current = -1;
-	const lead = (m.offset ?? 0) + (data.words ? 0 : 0.3);
+	const lead = early + (data.words ? 0 : 0.3);
 	const seen = hooks.useRef(null);
 	const pos = forward(seen, m, lead);
 	if (data.synced) for (let i = 0; i < data.lines.length; i++) if (data.lines[i][0] <= pos) current = i;
@@ -252,7 +260,7 @@ function ClassicLines({ m, data, style }) {
 			<div class="ly-inner" ref=${inner}>
 				${data.lines.map((line, i) =>
 					i === current && sung
-						? html`<${Words} key=${i} m=${m} line=${sung} />`
+						? html`<${Words} key=${i} m=${m} line=${sung} early=${early} />`
 						: html`<p key=${i} class=${`${i === current ? "now" : i < current ? "past" : ""}${line[3] ? " alt" : ""}`}>${line[1] ? backing(line[1]) : "♪"}</p>`
 				)}
 			</div>
@@ -293,7 +301,7 @@ function karaoke(lines, i) {
 	return [start, text, backingWords(timed), ...lines[i].slice(3)];
 }
 
-function Words({ m, line }) {
+function Words({ m, line, early }) {
 	const ref = hooks.useRef(null);
 	const seen = hooks.useRef(null);
 	hooks.useEffect(() => {
@@ -310,7 +318,7 @@ function Words({ m, line }) {
 			const runs = m.playing && !sheet?.classList.contains("gone");
 			// About 60 a second also on a faster screen: each one draws the words again, and a word fills up too slowly to show more.
 			if (stamp - painted < (track?.classList.contains("moving") ? 100 : 14)) return runs && again();
-			const pos = forward(seen, m, m.offset ?? 0);
+			const pos = forward(seen, m, early);
 			if (runs) {
 				const sung = line[2].some(([start, end]) => start <= pos && pos < end);
 				if (sung && (!sheet || sheet.classList.contains("show"))) again();
@@ -341,7 +349,7 @@ function Words({ m, line }) {
 		const wake = () => (cancelAnimationFrame(frame), clearTimeout(timer), paint());
 		sheet?.addEventListener("wake", wake);
 		return () => (cancelAnimationFrame(frame), clearTimeout(timer), sheet?.removeEventListener("wake", wake));
-	}, [line, m.at, m.playing, m.title, m.offset]);
+	}, [line, m.at, m.playing, m.title, early]);
 	const groups = [];
 	line[2].forEach(([, , text], i) => (i === 0 || /\s$/.test(line[2][i - 1][2]) ? groups.push([i]) : groups.at(-1).push(i)));
 	const word = ([, , text, background]) => html`<span class=${`w${background ? " bg" : ""}`}>${text.trimEnd()}</span>`;

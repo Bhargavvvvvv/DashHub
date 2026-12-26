@@ -19,6 +19,7 @@ VOICES = [
 WORDS = {"synced": True, "words": True, "lines": [v[:1] + v[2:4] for v in VOICES if v[4] != "back"], "voices": VOICES,
          "credit": {"name": "lrc.red", "url": "https://lrc.red", "by": "someone", "by_url": "https://lrc.red/u"}}
 LINE = {"synced": True, "words": False, "lines": [[1, "Rush (go)"], [2, "All the way"], [5, "Breathe out"]]}
+INTRO = {"synced": True, "words": False, "lines": [[12, "After the intro"], [14, "It starts"]]}
 PLAIN = {"synced": False, "lines": [[None, "A plain song"], [None, "A second line"]]}
 SIM_AUDIO = """
 (() => {
@@ -47,8 +48,8 @@ SIM_AUDIO = """
 def media(page, pos, playing=False, title="Voices"):
     page.evaluate("""([pos, playing, title]) => {
         const { state, now } = window.DashHub;
-        state.value = { ...state.value, media: { has: true, title, artist: "Fixture", pos,
-            dur: 300, at: now(), playing, offset: 0, app: "fixture" } };
+        state.value = { ...state.value, media_lead: { all: 0 }, media: { has: true, title, artist: "Fixture", pos,
+            dur: 300, at: now(), playing, app: "fixture" } };
     }""", [pos, playing, title])
 
 
@@ -241,6 +242,14 @@ def run():
                 page.get_by_role("button", name="Music", exact=True).click()
                 keep_media(page, "window.dynamicStreams.size === 1", 4.0, True)
                 page.wait_for_function("() => window.dynamicStreams.size === 1")
+                lyrics["data"] = INTRO
+                media(page, 9, False, "Intro")
+                stage.locator(".dy-interlude svg").wait_for()
+                early = """([all, screens]) => { const { state } = window.DashHub; state.value = { ...state.value, media_lead: { all, screens } }; }"""
+                page.evaluate(early, [0, {"pc": 4, "b:1.2.3.4": -4}])
+                stage.locator(".dy-main .dy-label", has_text="After").wait_for()
+                page.evaluate(early, [-1, {"b:1.2.3.4": 4}])
+                stage.locator(".dy-interlude svg").wait_for()
                 lyrics["data"] = LINE
                 media(page, 1.67, False, "Line")
                 page.locator(".dy-main .dy-label", has_text="Rush").wait_for()

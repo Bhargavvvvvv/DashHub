@@ -533,14 +533,15 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
 	);
 }
 
-type TrackProps = { value: number; min: number; max: number; step?: number; onChange: (v: number) => void; label: string; background?: string };
+type TrackProps = { value: number; min: number; max: number; step?: number; onChange: (v: number) => void; label: string; text?: string; background?: string; origin?: number };
 
-export function Track({ value, min, max, step = (max - min) / 20, onChange, label, background }: TrackProps) {
+export function Track({ value, min, max, step = (max - min) / 20, onChange, label, text, background, origin = min }: TrackProps) {
 	const at = (e: PointerEvent) => {
 		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
 		return min + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (max - min);
 	};
-	const ratio = `${((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100}%`;
+	const place = (v: number) => ((Math.min(max, Math.max(min, v)) - min) / (max - min)) * 100;
+	const [ratio, zero] = [place(value), place(origin)];
 	return (
 		<div
 			class={`ed-track${background ? " strip" : ""}`}
@@ -550,6 +551,7 @@ export function Track({ value, min, max, step = (max - min) / 20, onChange, labe
 			aria-valuemin={min}
 			aria-valuemax={max}
 			aria-valuenow={Math.round(value * 100) / 100}
+			aria-valuetext={text}
 			style={background ? { background } : undefined}
 			onPointerDown={(e) => {
 				e.currentTarget.setPointerCapture(e.pointerId);
@@ -563,8 +565,9 @@ export function Track({ value, min, max, step = (max - min) / 20, onChange, labe
 					onChange(Math.min(max, Math.max(min, value + dir * step)));
 				}
 			}}>
-			{!background && <span class="track-fill" style={{ width: ratio }} />}
-			<span class="track-thumb" style={{ left: ratio }} />
+			{!background && <span class={`track-fill${zero ? " from-zero" : ""}`} style={{ left: `${Math.min(ratio, zero)}%`, width: `${Math.abs(ratio - zero)}%` }} />}
+			{zero > 0 && <span class="track-zero" style={{ left: `${zero}%` }} />}
+			<span class="track-thumb" style={{ left: `${ratio}%` }} />
 		</div>
 	);
 }

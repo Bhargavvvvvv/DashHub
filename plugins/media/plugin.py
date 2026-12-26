@@ -270,14 +270,13 @@ class Media(Plugin):
                  help="media.system_now_playing_helper_help")] if sys.platform == "darwin" else []),
         field("ambient", "media.tint_the_whole_interface_to_match", kind="bool", default=False, quick=True),
         field(
-            "offset",
+            "lead",
             "media.lyrics_lead_time",
-            kind="range",
-            default=0.5,
-            min=-2,
-            max=2,
+            kind="lead",
+            default={"all": 0.5},
+            min=-5,
+            max=5,
             step=0.1,
-            quick=True,
             plus="media.s_early",
             minus="media.s_late",
             zero="media.no_offset",
@@ -305,7 +304,7 @@ class Media(Plugin):
     widgets = [
         player("media.player", "media.now_playing_any_app", may=["media.toggle", "media.next", "media.prev", "media.seek"],
                keywords=["musique", "music", "lecture", "titre", "morceau", "song", "player", "média", "media", "spotify"]),
-        dict(type="media.lyrics", may=[], label="media.lyrics_text", icon="type", w=6, h=4, fields=[LYRICS_STYLE]),
+        dict(type="media.lyrics", may=[], label="media.lyrics_text", icon="type", w=6, h=4, lyrics=True, fields=[LYRICS_STYLE]),
     ]
 
     def wanted(self):
@@ -316,6 +315,19 @@ class Media(Plugin):
         self.last = {}
         self.sent_at = 0
         self.lyrics_cache = {}
+        before = self.config.pop("offset", None)
+        if before is not None and self.config["lead"] == {"all": 0.5}:
+            self.config["lead"] = {"all": before}
+        await self.configure()
+
+    async def configure(self):
+        self.publish(self.config["lead"], part="lead")
+
+    def screen_moved(self, old, new):
+        lead = self.config["lead"]
+        if old in lead.get("screens", {}):
+            screens = {new if key == old else key: seconds for key, seconds in lead["screens"].items() if key != new}
+            asyncio.get_running_loop().create_task(self.host.set_config(self.id, {"lead": {**lead, "screens": screens}}))
 
     @property
     def backend(self):
@@ -350,7 +362,7 @@ class Media(Plugin):
                 "app": found.get("app") or "",
                 "at": round(time.time(), 2),
                 "ambient": bool(self.config.get("ambient")),
-                "offset": float(self.config.get("offset") or 0),
+                "offset": self.config["lead"].get("all", 0.5),
                 "whole": bool(self.config.get("words", True) and self.config.get("whole")),
                 "pos": round(min(pos, dur) if dur else pos, 1),
                 "dur": round(dur, 1),

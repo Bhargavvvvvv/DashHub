@@ -47,7 +47,7 @@ PLAYER_DESIGNS = [
 
 # `designs` keeps only some layouts, for a source whose artwork must stay whole (no crop, no veil over it).
 def player(type, label, icon="music", fields=(), may=(), designs=None, keywords=()):
-    return dict(type=type, label=label, icon=icon, w=8, h=4, may=list(may), keywords=list(keywords), fields=[
+    return dict(type=type, label=label, icon=icon, w=8, h=4, lyrics=True, may=list(may), keywords=list(keywords), fields=[
         *fields,
         field("design", "shared.player_layout", kind="variant", default=(designs or ["ambient"])[0],
               choices=[c for c in PLAYER_DESIGNS if designs is None or c[0] in designs]),
@@ -145,6 +145,9 @@ class Plugin:
 
     def wanted(self):
         return False
+
+    def screen_moved(self, old, new):
+        """A screen changed address, and its name with it: for an extension that keeps a value per screen."""
 
     def watching(self):
         """State words this extension reads by itself, like a screen would: what it sends elsewhere stays computed."""

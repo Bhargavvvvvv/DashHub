@@ -2224,6 +2224,19 @@ kbd {
 	background: color-mix(in oklab, var(--tint) 70%, var(--field));
 }
 
+.track-fill.from-zero {
+	border-radius: 0;
+}
+
+.track-zero {
+	position: absolute;
+	inset: 7px auto;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--text-2);
+	pointer-events: none;
+}
+
 .track-thumb {
 	position: absolute;
 	top: 3px;
@@ -11371,6 +11384,15 @@ button.sm-key:active {
 	font-size: 13px;
 	font-variant-numeric: tabular-nums;
 	text-align: end;
+}
+
+.lead-row > .range-value {
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
+.lead-row > .level-volume {
+	gap: 6px;
 }
 
 .ambient-box {

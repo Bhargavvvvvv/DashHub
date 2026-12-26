@@ -1,4 +1,5 @@
 import { signal } from "@preact/signals";
+import { Fragment } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { lang, locale, t } from "../core/i18n";
 import { Icon } from "../core/icons";
@@ -791,6 +792,13 @@ function WidgetPanel({ page, w }: { page: Page; w: Widget }) {
 			<span class="hint">{t("editor.these_settings_apply_to_the_whole")}</span>
 		</Section>
 	);
+	const media = meta?.lyrics && !editingServer ? plugins.value.find((p) => p.id === "media" && p.enabled) : undefined;
+	const timing = media && (
+		<Section title={t("editor.lyrics_timing")}>
+			<QuickSettings p={media} only={["lead"]} />
+			<span class="hint">{t("editor.lyrics_timing_shared")}</span>
+		</Section>
+	);
 	const needsSetup = owner && (!owner.enabled || (!extKeys.length && missingFields(owner, w.type).length > 0));
 	const cpuSetup = cpuTemperatureSetup(w, scoped(readings(), w.machine || page.machine).system?.platform);
 	const actionId = w.actions?.[0]?.do;
@@ -898,17 +906,20 @@ function WidgetPanel({ page, w }: { page: Page; w: Widget }) {
 						</Section>
 					</>
 				) : (
-					visibleFields(list, w).length > 0 && (
-						<Section key={title} title={title}>
-							<Fields fields={list} values={w} onChange={(patch) => patchWidget(w.id, patch)} />
-							{i === 2 && OWN_STYLE.some((k) => w[k] !== undefined && w[k] !== "") && (
-								<button type="button" class="btn small tile-style-reset" onClick={() => patchWidget(w.id, Object.fromEntries(OWN_STYLE.map((k) => [k, undefined])))}>
-									<Icon name="palette" size={14} />
-									{t("editor.style_reset")}
-								</button>
-							)}
-						</Section>
-					)
+					<Fragment key={title}>
+						{i === 1 && timing}
+						{visibleFields(list, w).length > 0 && (
+							<Section title={title}>
+								<Fields fields={list} values={w} onChange={(patch) => patchWidget(w.id, patch)} />
+								{i === 2 && OWN_STYLE.some((k) => w[k] !== undefined && w[k] !== "") && (
+									<button type="button" class="btn small tile-style-reset" onClick={() => patchWidget(w.id, Object.fromEntries(OWN_STYLE.map((k) => [k, undefined])))}>
+										<Icon name="palette" size={14} />
+										{t("editor.style_reset")}
+									</button>
+								)}
+							</Section>
+						)}
+					</Fragment>
 				)
 			)}
 			{!urgent.current && extSection}

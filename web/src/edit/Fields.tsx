@@ -17,6 +17,7 @@ import { InstallsField } from "./InstallsField";
 import { ManagerField } from "./ManagerField";
 import { AmbientField } from "./AmbientField";
 import { CorrectionField } from "./CorrectionField";
+import { LeadField } from "./LeadField";
 import { LevelsField } from "./LevelsField";
 import { ActionList, CondList, States, type Cond } from "./Logic";
 import { VideosField, VideoStatus } from "./VideoFields";
@@ -433,6 +434,15 @@ function ButtonsField({ field: f, value, set }: { field: Field; value: Choice[];
 	);
 }
 
+export type Range = Field & { min?: number; max?: number; step?: number; plus?: string; minus?: string; zero?: string; percent?: boolean };
+
+export function rangeText(x: Range, v: number) {
+	const digits = (x.step ?? 0.1) >= 1 ? 0 : 1;
+	if (x.percent) return v.toLocaleString(locale(), { style: "percent" });
+	if (v === 0 && x.zero) return x.zero;
+	return `${Math.abs(v).toLocaleString(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${v < 0 ? (x.minus ?? "") : (x.plus ?? "")}`;
+}
+
 function FieldRow({ field: f, values, onChange }: { field: Field; values: Values; onChange: Change }) {
 	const value = values[f.key] ?? f.default;
 	const set = (v: unknown) => onChange({ [f.key]: v });
@@ -477,6 +487,7 @@ function FieldRow({ field: f, values, onChange }: { field: Field; values: Values
 	if (f.kind === "installs") return <InstallsField field={f} />;
 	if (f.kind === "manager") return <ManagerField field={f} />;
 	if (f.kind === "levels") return <LevelsField field={f} value={Array.isArray(value) ? value : []} values={values} set={set} />;
+	if (f.kind === "lead") return <LeadField field={f} value={value} set={set} />;
 	if (f.kind === "correction") return <CorrectionField field={f} value={value && typeof value === "object" ? value : {}} set={set} />;
 	if (f.kind === "ambient") return <AmbientField field={f} value={value && typeof value === "object" ? value : {}} values={values} set={set} />;
 	if (f.kind === "screens") return <ScreensField field={f} value={Array.isArray(value) ? value : []} values={values} set={set} />;
@@ -594,17 +605,11 @@ function FieldRow({ field: f, values, onChange }: { field: Field; values: Values
 			control = <ConditionField value={value} set={set} />;
 			break;
 		case "range": {
-			const x = f as Field & { min?: number; max?: number; step?: number; plus?: string; minus?: string; zero?: string; percent?: boolean };
+			const x = f as Range;
 			const v = Number(value) || 0;
-			const digits = (x.step ?? 0.1) >= 1 ? 0 : 1;
-			const text = x.percent
-				? v.toLocaleString(locale(), { style: "percent" })
-				: v === 0 && x.zero
-					? x.zero
-					: `${Math.abs(v).toLocaleString(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${v < 0 ? (x.minus ?? "") : (x.plus ?? "")}`;
 			control = (
 				<>
-					<span class="range-value">{text}</span>
+					<span class="range-value">{rangeText(x, v)}</span>
 					<Track
 						label={f.label}
 						value={v}

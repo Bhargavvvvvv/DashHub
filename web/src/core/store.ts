@@ -145,7 +145,7 @@ export type Meta = {
 	hidden?: boolean;
 };
 export type Preset = { label: string; icon: string; kind: "button" | "slider" | "widget"; hidden?: boolean; keywords?: string[]; section?: string; widget: Record<string, any> };
-export type WidgetMeta = { type: string; label: string; icon: string; w: number; h: number; fields: Field[]; needs?: string[]; keywords?: string[]; section?: string };
+export type WidgetMeta = { type: string; label: string; icon: string; w: number; h: number; fields: Field[]; needs?: string[]; keywords?: string[]; section?: string; lyrics?: boolean };
 export type PluginInfo = {
 	id: string;
 	name: string;

@@ -376,6 +376,8 @@ def move(app, field, old, new, only=None):
     if "link_client" in app:
         app["link_client"].renamed(before, after)
     host = app["host"]
+    for plugin in host.plugins.values():
+        plugin.screen_moved(before, after)
     host.publish("state", dict(host.state))
     host.publish("deck", host.deck)
     host.publish("manifest", {})

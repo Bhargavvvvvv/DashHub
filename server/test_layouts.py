@@ -115,11 +115,11 @@ def test_canvases():
         devices.listed = devices_listed
 
 
-async def deck_seen(client, ip):
+async def deck_seen(client, ip, kind="deck"):
     async with client.get("/api/events", headers={"X-Test-Ip": ip}) as stream:
         assert stream.status == 200, stream.status
         async for line in stream.content:
-            if line.decode().strip() == "event: deck":
+            if line.decode().strip() == f"event: {kind}":
                 return (await stream.content.readline()).decode().removeprefix("data: ")
 
 
@@ -148,6 +148,10 @@ async def test_over_http():
             got = json.loads(raw)
             assert set(got["pages"][0]["layouts"]) == {own, "1280x800"} and got["layout_key"] == own[:-2]
             assert not [x for x in (control, view, "10.9.9.9") if x != ip and x in raw], "no other screen's address"
+        lead = host.state["media_lead"] = {"all": 0.5, "screens": {f"b:{control}": 3, f"b:{view}": -1, "c:10.9.9.9": 2}}
+        for ip, own in ((control, 3), (view, -1)):
+            assert json.loads(await deck_seen(client, ip, "state"))["media_lead"] == {"all": 0.5, "screens": {f"b:{ip}": own}}, "a screen only gets its own timing"
+        assert json.loads(await deck_seen(client, "127.0.0.1", "state"))["media_lead"] == lead
         assert set(json.loads(await deck_seen(client, "127.0.0.1"))["pages"][0]["layouts"]) == {mine, wall, "c:10.9.9.9@l", "1280x800"}, "the editor has them all"
 
         asks = lambda ip, method, path, **kw: client.request(method, path, headers={"X-Test-Ip": ip}, **kw)  # noqa: E731

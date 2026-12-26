@@ -150,6 +150,14 @@ async def events(req):
     def state_now(see, commands):
         return hub.page_readings(source, see == "view" or not commands) if source else host.visible(host.state, see, commands)
 
+    def own_timing(data):
+        """The lyrics timing of the other screens goes no further than the editor: it holds their names."""
+        lead = data.get("media_lead")
+        if req["role"] == "admin" or not lead or not lead.get("screens"):
+            return data
+        names = {screen_name(), screen_name().rpartition("/")[2]}
+        return {**data, "media_lead": {**lead, "screens": {k: v for k, v in lead["screens"].items() if k in names}}}
+
     def rev_now():
         return deck.revision(mirror.server_deck if wants_server else host.deck)
     host.clients.add(queue)
@@ -169,7 +177,7 @@ async def events(req):
         first = deck_now()
         now = state_now(req["see"], req["commands"])
         sent = set(now)
-        await resp.write((_sse("deck", _screen_deck(first, req["role"], req, rev_now(), machine, screen_name())) if first is not None else b"") + _sse("state", now))
+        await resp.write((_sse("deck", _screen_deck(first, req["role"], req, rev_now(), machine, screen_name())) if first is not None else b"") + _sse("state", own_timing(now)))
         held = None
         while True:
             delay = next_sync - loop.time()
@@ -200,7 +208,7 @@ async def events(req):
                     continue
                 if source != was:
                     now = state_now(see, commands)
-                    await resp.write(_sse("state", {**dict.fromkeys(sent - now.keys()), **now}))
+                    await resp.write(_sse("state", {**dict.fromkeys(sent - now.keys()), **own_timing(now)}))
                     sent = set(now)
             elif event == "shown":
                 if data[0] != source:
@@ -212,6 +220,7 @@ async def events(req):
                 data = host.visible(data, see, commands)
             visible = (_screen_deck(data, see, req, rev_now(), machine, screen_name()) if event == "deck" else host.notice(data, commands) if event == "notify" else data)
             if event == "state":
+                visible = own_timing(visible)
                 sent |= visible.keys()
             if visible or event != "state":
                 await resp.write(_sse(event, visible))

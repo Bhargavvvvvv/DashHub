@@ -8,7 +8,7 @@ import { arrangedScreens, canvas, machineName, ownLayout, syncLayout, takeLayout
 import { Menu, Select, type Option } from "./ui";
 
 type Size = [number, number, number];
-type Known = { id: string; name: string; kind: string; owner: string; sizes: Partial<Record<"p" | "l", Size>> & { now?: "p" | "l" }; rail?: Rail };
+export type Known = { id: string; name: string; kind: string; owner: string; sizes: Partial<Record<"p" | "l", Size>> & { now?: "p" | "l" }; rail?: Rail };
 
 // Real pixels and density: a screen draws in the first divided by the second.
 const COMMON: [string, string, Size][] = [
@@ -23,7 +23,7 @@ const flip = ([w, h, d]: Size): Size => [h, w, d];
 const pixels = (w: number, h: number, density: number) => `${Math.round(w * density)} × ${Math.round(h * density)}`;
 
 /** The best name for a screen that is no longer in the list: its address, or the start of a phone's identifier. */
-function goneName(id: string) {
+export function goneName(id: string) {
 	const [owner, screen] = id.includes("/") ? id.split("/") : ["", id];
 	const name = screen === "pc" ? "" : screen.startsWith("a:") ? `Android ${screen.slice(2, 8)}` : screen.slice(2);
 	return [owner && machineName(owner === "server" ? owner : `pc:${owner}`), name].filter(Boolean).join(" · ") || t("editor.screen_this_pc");

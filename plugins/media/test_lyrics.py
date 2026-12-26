@@ -152,3 +152,27 @@ assert asyncio.run(media._bpm("Hi", "Me", 200)) == 128, "Spotify knows the tempo
 assert asyncio.run(media._bpm("Other", "Me", 200)) == 0
 media.host.plugins["spotify"].local.bpm = signed_out
 assert asyncio.run(media._bpm("Hi", "Me", 200)) == 90
+
+
+async def timing():
+    saved = {}
+
+    async def set_config(pid, values):
+        saved.update(values)
+
+    timed = type(media)(mock.Mock(state={}, set_config=set_config), None)
+    timed.config = {"lead": {"all": 0.5}, "offset": -1.2}
+    await timed.start()
+    assert timed.config["lead"] == {"all": -1.2} and "offset" not in timed.config, "the timing chosen before stays"
+    timed.host.set_state.assert_called_with("media_lead", {"all": -1.2})
+    timed.config = {"lead": {"all": 0.5, "screens": {"pc": 2}}, "offset": 1}
+    await timed.start()
+    assert timed.config["lead"]["screens"] == {"pc": 2}, "a timing chosen while the extension was off is kept"
+    timed.config["lead"] = {"all": 0.5, "screens": {"b:192.168.1.9": 3, "b:192.168.1.20": 1, "pc": 0}}
+    timed.screen_moved("b:192.168.1.8", "b:192.168.1.7")
+    timed.screen_moved("b:192.168.1.9", "b:192.168.1.20")
+    await asyncio.sleep(0)
+    assert saved == {"lead": {"all": 0.5, "screens": {"b:192.168.1.20": 3, "pc": 0}}}, "a screen keeps its timing at its new address"
+
+
+asyncio.run(timing())
