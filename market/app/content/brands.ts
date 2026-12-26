@@ -1,4 +1,4 @@
-/** The apps named on the home page. The drawings are in public/home/apps.svg, one symbol per `icon`: brand logos from Simple Icons (CC0). `image` takes public/home/apps/<icon>.webp instead, for games whose icon is a picture. `slug` is the page in server/builtin.json. `dark` draws the mark in black, `wide` is a logo that needs the width. */
+/** The apps named on the home page. The drawings are in app/icons/apps.svg, one symbol per `icon`: brand logos from Simple Icons (CC0). `image` takes public/home/apps/<icon>.webp instead, for games whose icon is a picture. `slug` is the page in server/builtin.json. `dark` draws the mark in black, `wide` is a logo that needs the width. */
 export const BRANDS: { name: string; icon: string; slug: string; color?: string; dark?: true; wide?: true; image?: true }[] = [
 	{ name: "Spotify", icon: "spotify", slug: "spotify", color: "#1ED760", dark: true },
 	{ name: "Discord", icon: "discord", slug: "discord", color: "#5865F2" },
@@ -50,7 +50,7 @@ export const BRANDS: { name: string; icon: string; slug: string; color?: string;
 	{ name: "Streamlabs", icon: "streamlabs", slug: "streamlabs", color: "#80F5D2", dark: true },
 ];
 
-/** The other products named under the full list of features. Their drawings are in public/home/apps-more.svg, from Simple Icons too, so the page only loads them with that list. */
+/** The other products named under the full list of features. Their drawings are in app/icons/apps-more.svg, from Simple Icons too, so the page only loads them with that list. */
 export const MORE: { name: string; icon: string; color?: string; dark?: true; wide?: true; image?: true }[] = [
 	{ name: "Windows", icon: "windows11", color: "#0078D4" },
 	{ name: "Linux", icon: "linux", color: "#FCC624", dark: true },
@@ -103,7 +103,7 @@ export const MORE: { name: string; icon: string; color?: string; dark?: true; wi
 	{ name: "Klipper", icon: "klipper", image: true },
 ];
 
-/** The mark of each bundled extension in the store: the logo of its app, or a plain drawing (public/home/glyphs.svg) when it covers several apps or none. */
+/** The mark of each bundled extension in the store: the logo of its app, or a plain drawing (app/icons/glyphs.svg) when it covers several apps or none. */
 const LOGOS: Record<string, string> = { agents: "claude-code", games: "steam", streamdeck: "elgato", adblock: "pihole", mqtt: "mqtt", rss: "rss", slack: "slack", midi: "midi" };
 const GLYPHS: Record<string, string> = {
 	activity: "clock",

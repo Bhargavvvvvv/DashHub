@@ -5,7 +5,7 @@ import { BRANDS, markOf, MORE } from "../app/content/brands.ts";
 import builtin from "./builtin.json" with { type: "json" };
 
 test("every app on the home page has its drawing, and a link only when the store has its page", () => {
-	const sprite = readFileSync(new URL("../public/home/apps.svg", import.meta.url), "utf8");
+	const sprite = readFileSync(new URL("../app/icons/apps.svg", import.meta.url), "utf8");
 	const pages = new Set(builtin.map((e) => e.slug));
 	for (const { name, icon, slug, image } of BRANDS) {
 		assert.ok(image ? existsSync(new URL(`../public/home/apps/${icon}.webp`, import.meta.url)) : sprite.includes(`<symbol id="${icon}"`), name);
@@ -14,7 +14,7 @@ test("every app on the home page has its drawing, and a link only when the store
 });
 
 test("every bundled extension has its logo or a drawing in the store", () => {
-	const read = (name: string) => readFileSync(new URL(`../public/home/${name}.svg`, import.meta.url), "utf8");
+	const read = (name: string) => readFileSync(new URL(`../app/icons/${name}.svg`, import.meta.url), "utf8");
 	const glyphs = read("glyphs"),
 		logos = read("apps") + read("apps-more");
 	for (const { slug } of builtin) {

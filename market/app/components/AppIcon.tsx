@@ -1,4 +1,7 @@
 import { BRANDS, MORE, markOf } from "../content/brands";
+import apps from "../icons/apps.svg?url";
+import appsMore from "../icons/apps-more.svg?url";
+import glyphs from "../icons/glyphs.svg?url";
 
 export function AppIcon({ icon }: { icon: string }) {
 	const known = BRANDS.find((b) => b.icon === icon);
@@ -9,7 +12,7 @@ export function AppIcon({ icon }: { icon: string }) {
 				<img src={`/home/apps/${icon}.webp`} alt="" width="72" height="72" loading="lazy" decoding="async" />
 			) : (
 				<svg aria-hidden="true">
-					<use href={`/home/apps${known ? "" : "-more"}.svg#${icon}`} />
+					<use href={`${known ? apps : appsMore}#${icon}`} />
 				</svg>
 			)}
 		</span>
@@ -39,7 +42,7 @@ export function ExtensionIcon({
 			) : mark ? (
 				<span className="home-icon glyph">
 					<svg aria-hidden="true">
-						<use href={`/home/glyphs.svg#${mark.glyph}`} />
+						<use href={`${glyphs}#${mark.glyph}`} />
 					</svg>
 				</span>
 			) : (
