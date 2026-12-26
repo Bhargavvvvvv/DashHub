@@ -65,6 +65,8 @@
 	"common.menu": "Menú",
 	"common.send_to_my_pc": "Enviar el enlace a mi PC",
 	"common.link_copied": "Enlace copiado. Pégalo en un mensaje para ti.",
+	"common.copy_the_link_to_this_section": "Copiar el enlace a esta sección",
+	"common.section_link_copied": "Enlace copiado.",
 	"common.search_dashhub": "Buscar en DashHub",
 	"common.guides": "Guías",
 	"common.questions": "Preguntas",

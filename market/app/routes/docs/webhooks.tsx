@@ -260,24 +260,24 @@ export default function WebhooksGuide() {
 			<p>{t("docs-webhooks.to_change_a_key_empty_the")}</p>
 
 			<h2 id="examples">{t("docs-webhooks.examples")}</h2>
-			<h3>{t("docs-webhooks.python")}</h3>
+			<h3 id="python">{t("docs-webhooks.python")}</h3>
 			<DocCodeBlock>{PYTHON}</DocCodeBlock>
-			<h3>{t("docs-webhooks.home_assistant")}</h3>
+			<h3 id="home-assistant">{t("docs-webhooks.home_assistant")}</h3>
 			<DocCodeBlock>{HOME_ASSISTANT}</DocCodeBlock>
 			<p>{rich("docs-webhooks.then_call_rest_command_dashhub_push", [<code key={0} />, <code key={1} />, <code key={2} />, <code key={3} />])}.</p>
-			<h3>{t("docs-webhooks.a_ci_job")}</h3>
+			<h3 id="a-ci-job">{t("docs-webhooks.a_ci_job")}</h3>
 			<p>{rich("docs-webhooks.at_the_end_of_a_build", [<code key={0} />, <code key={1} />, <code key={2} />, <strong key={3} />])}</p>
 
 			<h2 id="trouble">{t("docs-webhooks.if_something_goes_wrong")}</h2>
-			<h3>{t("docs-webhooks.connection_refused")}</h3>
+			<h3 id="connection-refused">{t("docs-webhooks.connection_refused")}</h3>
 			<p>{t("docs-webhooks.dashhub_isnt_running_or_the_port")}</p>
-			<h3>{t("docs-webhooks.503_turn_on_the_webhooks_extension")}</h3>
+			<h3 id="503-turn-on-the-webhooks-extension">{t("docs-webhooks.503_turn_on_the_webhooks_extension")}</h3>
 			<p>{rich("docs-webhooks.the_extension_is_off_turn_it", [<strong key={0} />])}.</p>
-			<h3>{t("docs-webhooks.403_from_another_machine")}</h3>
+			<h3 id="403-from-another-machine">{t("docs-webhooks.403_from_another_machine")}</h3>
 			<p>{rich("docs-webhooks.the_key_is_missing_or_wrong", [<strong key={0} />])}</p>
-			<h3>{t("docs-webhooks.the_widget_waits_for_a_value")}</h3>
+			<h3 id="the-widget-waits-for-a-value">{t("docs-webhooks.the_widget_waits_for_a_value")}</h3>
 			<p>{rich("docs-webhooks.the_key_in_the_widget_doesnt", [<code key={0} />, <code key={1} />])}</p>
-			<h3>{t("docs-webhooks.still_stuck")}</h3>
+			<h3 id="still-stuck">{t("docs-webhooks.still_stuck")}</h3>
 			<p>{rich("docs-webhooks.look_at_the_other_questions_and", [<Link key={0} to="/docs/faq" />, <a key={1} href="https://github.com/alexistb2904/DashHub/issues" />])}</p>
 		</DocPage>
 	);

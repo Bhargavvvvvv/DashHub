@@ -95,19 +95,19 @@ export default function DiscordGuide() {
 			<p>{rich("docs-discord.discord_shows_its_window_again_when", [<strong key={0} />, <strong key={1} />, <strong key={2} />, <strong key={3} />])}</p>
 
 			<h2 id="trouble">{t("docs-discord.if_something_goes_wrong")}</h2>
-			<h3>{t("docs-discord.nothing_happens_after_i_click_save")}</h3>
+			<h3 id="nothing-happens-after-i-click-save">{t("docs-discord.nothing_happens_after_i_click_save")}</h3>
 			<p>{t("docs-discord.check_that_the_discord_app_is")}</p>
-			<h3>{t("docs-discord.discord_says_the_redirect_is_invalid")}</h3>
+			<h3 id="discord-says-the-redirect-is-invalid">{t("docs-discord.discord_says_the_redirect_is_invalid")}</h3>
 			<p>{rich("docs-discord.the_redirect_is_missing_or_mistyped", [<strong key={0} />, <code key={1} />, <code key={2} />, <strong key={3} />])}.</p>
-			<h3>{t("docs-discord.discord_asks_me_to_approve_dashhub")}</h3>
+			<h3 id="discord-asks-me-to-approve-dashhub">{t("docs-discord.discord_asks_me_to_approve_dashhub")}</h3>
 			<p>{rich("docs-discord.public_client_is_off_in_your", [<strong key={0} />, <strong key={1} />, <strong key={2} />])}.</p>
-			<h3>{t("docs-discord.i_set_up_discord_with_an")}</h3>
+			<h3 id="i-set-up-discord-with-an">{t("docs-discord.i_set_up_discord_with_an")}</h3>
 			<p>{rich("docs-discord.older_versions_also_asked_for_the", [<strong key={0} />])}</p>
-			<h3>{t("docs-discord.a_sound_answers_not_authenticated_or")}</h3>
+			<h3 id="a-sound-answers-not-authenticated-or">{t("docs-discord.a_sound_answers_not_authenticated_or")}</h3>
 			<p>{rich("docs-discord.older_versions_of_dashhub_didnt_ask", [<strong key={0} />, <strong key={1} />, <strong key={2} />])}</p>
-			<h3>{t("docs-discord.i_clicked_cancel_instead_of_authorize")}</h3>
+			<h3 id="i-clicked-cancel-instead-of-authorize">{t("docs-discord.i_clicked_cancel_instead_of_authorize")}</h3>
 			<p>{rich("docs-discord.click_ask_discord_again_under_extensions", [<strong key={0} />, <strong key={1} />])}</p>
-			<h3>{t("docs-discord.still_stuck")}</h3>
+			<h3 id="still-stuck">{t("docs-discord.still_stuck")}</h3>
 			<p>{rich("docs-discord.look_at_the_other_questions_and", [<Link key={0} to="/docs/faq" />, <a key={1} href="https://github.com/alexistb2904/DashHub/issues" />])}</p>
 
 			<h2 id="privacy">{t("docs-discord.what_stays_on_your_pc")}</h2>

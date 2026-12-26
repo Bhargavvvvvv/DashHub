@@ -362,6 +362,40 @@ a.tag:hover {
 	background: none;
 }
 
+.anchor,
+.prose .anchor {
+	display: inline-block;
+	margin-left: 0.4em;
+	color: var(--text-2);
+	font-weight: 400;
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity 120ms;
+}
+
+:is(h2, h3, .faq-line):hover .anchor,
+.anchor:focus-visible,
+.anchor.copied {
+	opacity: 1;
+}
+
+.anchor:hover,
+.anchor.copied,
+.prose .anchor:hover {
+	color: var(--accent-hi);
+}
+
+.anchor .icon {
+	margin: 0;
+	vertical-align: -0.1em;
+}
+
+@media (hover: none) {
+	.anchor {
+		opacity: 0.6;
+	}
+}
+
 .prose .doc-code,
 .prose .doc-table {
 	border: 1px solid var(--line);

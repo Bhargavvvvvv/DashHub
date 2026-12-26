@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { env } from "../../../server/env";
+import { Anchor } from "../../components/Anchor";
 import { Icon } from "../../components/Icon";
 import { Rich } from "../../components/Rich";
 import { DISCORD, crumbs, faqPage, plain, seo } from "../../seo";
@@ -566,7 +567,10 @@ function Row({ item, open, hidden }: { item: Question; open?: boolean; hidden: b
 		return (
 			<div id={item.id} className="faq-item" hidden={hidden}>
 				<div className="faq-line">
-					<strong>{t(item.q)}</strong>
+					<strong>
+						{t(item.q)}
+						<Anchor id={item.id} />
+					</strong>
 					<p>
 						<Rich text={item.a} />
 					</p>
@@ -576,7 +580,10 @@ function Row({ item, open, hidden }: { item: Question; open?: boolean; hidden: b
 	return (
 		<details id={item.id} className="faq-item" open={open} hidden={hidden}>
 			<summary className="faq-line">
-				<strong>{t(item.q)}</strong>
+				<strong>
+					{t(item.q)}
+					<Anchor id={item.id} />
+				</strong>
 				<span>{plain(item.a)}</span>
 				<Icon name="chevron" size={20} />
 			</summary>
@@ -607,7 +614,10 @@ function Row({ item, open, hidden }: { item: Question; open?: boolean; hidden: b
 function Compare() {
 	return (
 		<div id="compare" className="compare">
-			<h3>{t("docs-faq.what_each_version_can_do")}</h3>
+			<h3>
+				{t("docs-faq.what_each_version_can_do")}
+				<Anchor id="compare" />
+			</h3>
 			<div className="compare-scroll" role="region" aria-labelledby="compare-caption" tabIndex={0}>
 				<table>
 					<caption id="compare-caption" className="sr">
@@ -731,7 +741,10 @@ export default function Faq() {
 					</p>
 					{groups.map((g) => (
 						<section key={g.id} id={g.id} hidden={!g.matches.length} className="faq-group" aria-labelledby={`${g.id}-title`}>
-							<h2 id={`${g.id}-title`}>{t(g.title)}</h2>
+							<h2 id={`${g.id}-title`}>
+								{t(g.title)}
+								<Anchor id={g.id} />
+							</h2>
 							{g.questions.map((item) => (
 								<Row
 									key={item.id}

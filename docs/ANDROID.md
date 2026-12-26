@@ -86,6 +86,8 @@ Press the tablet's Back button to change the address or quit. The tablet has no 
 
 ## USB and ADB over Wi-Fi
 
+New to USB debugging? The [step-by-step guide](https://dashhub.alexistb.com/docs/android#usb) covers it from the start.
+
 These alternatives are under **Settings → Companion apps** for dedicated devices. Normal Wi-Fi does not require either. Install the companion APK and Google's [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools). DashHub looks for ADB on the PATH and in usual Android SDK locations. Windows may require the phone's USB driver; Linux may require Android USB rules. Restart DashHub after installing Platform Tools or changing its PATH.
 
 On Linux, `adb devices -l` must list the phone as `device` without `sudo`. **no permissions** means the Android udev rules are missing: install them from your distribution (`android-sdk-platform-tools-common` on Debian and Ubuntu, `android-udev` on Arch), then plug the phone in again. Fedora already has them in systemd.

@@ -1,5 +1,6 @@
 import { env } from "../../../server/env";
 import { DocCodeBlock } from "../../components/DocCodeBlock";
+import { Anchor } from "../../components/Anchor";
 import { DocPage, DocTable } from "../../components/DocPage";
 import { article, crumbs, howTo, seo } from "../../seo";
 import type { Route } from "./+types/mcp";
@@ -129,12 +130,12 @@ export default function McpGuide() {
 			<h2 id="connect">{t("docs-mcp.connect_your_ai_app")}</h2>
 			<p>{t("docs-mcp.the_ai_app_has_to_run")}</p>
 
-			<h3>{t("docs-mcp.claude_code")}</h3>
+			<h3 id="claude-code">{t("docs-mcp.claude_code")}</h3>
 			<p>{t("docs-mcp.run_this_once_in_a_terminal")}</p>
 			<DocCodeBlock>{CLAUDE_CODE}</DocCodeBlock>
 			<p>{rich("docs-mcp.add_scope_user_to_have_it", [<code key={0} />, <code key={1} />, <code key={2} />])}</p>
 
-			<h3>{t("docs-mcp.claude_desktop")}</h3>
+			<h3 id="claude-desktop">{t("docs-mcp.claude_desktop")}</h3>
 			<p>
 				{rich("docs-mcp.claude_desktop_starts_local_servers_as", [
 					<a key={0} href="https://github.com/geelen/mcp-remote" />,
@@ -148,7 +149,7 @@ export default function McpGuide() {
 			<DocCodeBlock>{CLAUDE_DESKTOP}</DocCodeBlock>
 			<p>{t("docs-mcp.a_connector_added_from_claudes_website")}</p>
 
-			<h3>{t("docs-mcp.other_apps")}</h3>
+			<h3 id="other-apps">{t("docs-mcp.other_apps")}</h3>
 			<p>{t("docs-mcp.any_app_that_takes_an_mcp")}</p>
 			<DocCodeBlock>{OTHER}</DocCodeBlock>
 			<p>{rich("docs-mcp.if_your_app_has_no_place", [<code key={0} />])}</p>
@@ -182,7 +183,10 @@ export default function McpGuide() {
 			<p>{t("docs-mcp.each_level_can_do_everything_the")}</p>
 			{LEVELS.map(([level, name]) => (
 				<div key={level}>
-					<h3>{t(name)}</h3>
+					<h3 id={`tools-${level}`}>
+						{t(name)}
+						<Anchor id={`tools-${level}`} />
+					</h3>
 					<ul>
 						{TOOLS.filter(([of]) => of === level).map(([, tool, does]) => (
 							<li key={tool}>{t(does)}</li>
@@ -211,17 +215,17 @@ export default function McpGuide() {
 			</ul>
 
 			<h2 id="trouble">{t("docs-mcp.if_something_goes_wrong")}</h2>
-			<h3>{t("docs-mcp.the_ai_app_says_dashhub_refused")}</h3>
+			<h3 id="the-ai-app-says-dashhub-refused">{t("docs-mcp.the_ai_app_says_dashhub_refused")}</h3>
 			<p>{rich("docs-mcp.the_address_is_incomplete_or_out", [<strong key={0} />, <code key={1} />])}</p>
-			<h3>{t("docs-mcp.the_ai_app_cant_reach_the")}</h3>
+			<h3 id="the-ai-app-cant-reach-the">{t("docs-mcp.the_ai_app_cant_reach_the")}</h3>
 			<p>{t("docs-mcp.check_that_dashhub_is_running_that")}</p>
-			<h3>{t("docs-mcp.the_ai_says_an_action_or")}</h3>
+			<h3 id="the-ai-says-an-action-or">{t("docs-mcp.the_ai_says_an_action_or")}</h3>
 			<p>{rich("docs-mcp.its_extension_is_probably_off_turn", [<strong key={0} />])}</p>
-			<h3>{t("docs-mcp.the_ai_says_it_is_not")}</h3>
+			<h3 id="the-ai-says-it-is-not">{t("docs-mcp.the_ai_says_it_is_not")}</h3>
 			<p>{rich("docs-mcp.the_level_you_picked_doesnt_cover", [<strong key={0} />, <strong key={1} />])}</p>
-			<h3>{t("docs-mcp.my_changes_in_the_editor_disappeared")}</h3>
+			<h3 id="my-changes-in-the-editor-disappeared">{t("docs-mcp.my_changes_in_the_editor_disappeared")}</h3>
 			<p>{t("docs-mcp.the_editor_and_the_ai_both")}</p>
-			<h3>{t("docs-mcp.still_stuck")}</h3>
+			<h3 id="still-stuck">{t("docs-mcp.still_stuck")}</h3>
 			<p>{rich("docs-mcp.look_at_the_other_questions_and", [<Link key={0} to="/docs/faq" />, <a key={1} href="https://github.com/alexistb2904/DashHub/issues" />])}</p>
 		</DocPage>
 	);

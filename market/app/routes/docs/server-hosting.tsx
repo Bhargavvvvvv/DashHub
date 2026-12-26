@@ -149,13 +149,13 @@ export default function ServerHostingGuide() {
 			</p>
 			<p>{rich("docs-server-hosting.a_vps_that_reaches_your_home", [<code key={0} />, <code key={1} />])}</p>
 			<p>{rich("docs-server-hosting.use_docker_compose_coolify_yaml_it", [<code key={0} />, <code key={1} />, <code key={2} />])}</p>
-			<h3>{t("docs-server-hosting.with_coolify")}</h3>
+			<h3 id="with-coolify">{t("docs-server-hosting.with_coolify")}</h3>
 			<ol>
 				<li>{rich("docs-server-hosting.create_a_resource_from_the_dashhub", [<strong key={0} />])}.</li>
 				<li>{rich("docs-server-hosting.set_the_base_directory_to_and", [<code key={0} />, <code key={1} />])}.</li>
 				<li>{rich("docs-server-hosting.add_the_variable_dashhub_address_with", [<code key={0} />, <code key={1} />])}</li>
 			</ol>
-			<h3>{t("docs-server-hosting.on_any_other_docker_host")}</h3>
+			<h3 id="on-any-other-docker-host">{t("docs-server-hosting.on_any_other_docker_host")}</h3>
 			<DocCodeBlock>{VPS}</DocCodeBlock>
 			<p>{t("docs-server-hosting.replace_100_64_0_5_with")}</p>
 			<p className="note">

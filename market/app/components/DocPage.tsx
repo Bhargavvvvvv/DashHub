@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import { t } from "../i18n";
 import { Link } from "../link";
+import { Anchor } from "./Anchor";
 
 type Props = { crumb: ReactNode; title: string; lede: ReactNode; toc: [id: string, label: string][]; actions?: ReactNode; children: ReactNode };
 
@@ -12,6 +13,13 @@ export function DocTable({ label, children }: { label: string; children: ReactNo
 	);
 }
 
+const withAnchors = (children: ReactNode) =>
+	Children.map(children, (child) =>
+		isValidElement<{ id?: string; children?: ReactNode }>(child) && (child.type === "h2" || child.type === "h3") && child.props.id
+			? cloneElement(child, undefined, child.props.children, <Anchor id={child.props.id} />)
+			: child
+	);
+
 export function DocPage({ crumb, title, lede, toc, actions, children }: Props) {
 	return (
 		<main id="main" className="page">
@@ -22,7 +30,7 @@ export function DocPage({ crumb, title, lede, toc, actions, children }: Props) {
 			<p className="lede">{t(lede)}</p>
 
 			<div className="split">
-				<article className="prose">{children}</article>
+				<article className="prose">{withAnchors(children)}</article>
 
 				<aside className="panel">
 					<h2>{t("docs.on_this_page")}</h2>

@@ -316,17 +316,17 @@ export default function ApiGuide() {
 
 			<h2 id="examples">{t("docs-api-requests.examples")}</h2>
 			<p>{rich("docs-api-requests.the_editor_offers_these_three_under", [<strong key={0} />, <code key={1} />, <code key={2} />, <code key={3} />])}</p>
-			<h3>{t("docs-api-requests.downloads_of_each_github_release")}</h3>
+			<h3 id="downloads-of-each-github-release">{t("docs-api-requests.downloads_of_each_github_release")}</h3>
 			<DocCodeBlock language="URL">{"https://api.github.com/repos/OWNER/REPO/releases?per_page=100"}</DocCodeBlock>
 			<p>{t("docs-api-requests.kept_with_javascript_leaving_out_signature")}</p>
 			<DocCodeBlock language="JavaScript">{RELEASES_JS}</DocCodeBlock>
 			<p>{rich("docs-api-requests.show_it_in_a_bar_chart", [<code key={0} />, <code key={1} />])}</p>
-			<h3>{t("docs-api-requests.stars_of_a_github_repository")}</h3>
+			<h3 id="stars-of-a-github-repository">{t("docs-api-requests.stars_of_a_github_repository")}</h3>
 			<DocCodeBlock language="URL">{"https://api.github.com/repos/OWNER/REPO"}</DocCodeBlock>
 			<p>{t("docs-api-requests.kept_with_fields")}</p>
 			<DocCodeBlock language="Field map">{"stars = stargazers_count\nforks = forks_count\nissues = open_issues_count"}</DocCodeBlock>
 			<p>{rich("docs-api-requests.a_key_figure_on_api_github", [<code key={0} />])}</p>
-			<h3>{t("docs-api-requests.visitors_on_a_site_with_rybbit")}</h3>
+			<h3 id="visitors-on-a-site-with-rybbit">{t("docs-api-requests.visitors_on_a_site_with_rybbit")}</h3>
 			<DocCodeBlock language="URL">{"https://app.rybbit.io/api/sites/SITE_ID/overview?start_date={today-29}&end_date={today}&time_zone=UTC"}</DocCodeBlock>
 			<p>{rich("docs-api-requests.add_the_header_authorization_with_bearer", [<code key={0} />, <code key={1} />, <code key={2} />, <code key={3} />, <code key={4} />])}</p>
 			<p>{t("docs-api-requests.any_service_with_a_documented_web")}</p>
@@ -382,21 +382,21 @@ export default function ApiGuide() {
 			</ul>
 
 			<h2 id="trouble">{t("docs-api-requests.if_something_goes_wrong")}</h2>
-			<h3>{t("docs-api-requests.the_api_answered_with_status_401")}</h3>
+			<h3 id="the-api-answered-with-status-401">{t("docs-api-requests.the_api_answered_with_status_401")}</h3>
 			<p>{rich("docs-api-requests.the_key_is_missing_wrong_or", [<code key={0} />, <code key={1} />])}</p>
-			<h3>{t("docs-api-requests.a_widget_says_the_api_request")}</h3>
+			<h3 id="a-widget-says-the-api-request">{t("docs-api-requests.a_widget_says_the_api_request")}</h3>
 			<p>{rich("docs-api-requests.it_shows_the_last_error_of", [<strong key={0} />])}</p>
-			<h3>{t("docs-api-requests.a_widget_shows_three_dots")}</h3>
+			<h3 id="a-widget-shows-three-dots">{t("docs-api-requests.a_widget_shows_three_dots")}</h3>
 			<p>{rich("docs-api-requests.it_has_no_value_yet_or", [<code key={0} />, <strong key={1} />])}.</p>
-			<h3>{t("docs-api-requests.the_value_to_keep_is_too")}</h3>
+			<h3 id="the-value-to-keep-is-too">{t("docs-api-requests.the_value_to_keep_is_too")}</h3>
 			<p>{rich("docs-api-requests.keep_less_of_the_answer_with", [<strong key={0} />, <a key={1} href="#limits" />])}.</p>
-			<h3>{t("docs-api-requests.the_answer_is_too_large")}</h3>
+			<h3 id="the-answer-is-too-large">{t("docs-api-requests.the_answer_is_too_large")}</h3>
 			<p>{rich("docs-api-requests.ask_the_api_for_less_most", [<code key={0} />, <code key={1} />, <strong key={2} />, <a key={3} href="#limits" />])}.</p>
-			<h3>{t("docs-api-requests.your_script_took_too_long")}</h3>
+			<h3 id="your-script-took-too-long">{t("docs-api-requests.your_script_took_too_long")}</h3>
 			<p>{rich("docs-api-requests.a_loop_in_the_script_runs", [<strong key={0} />])}.</p>
-			<h3>{t("docs-api-requests.nothing_happens")}</h3>
+			<h3 id="nothing-happens">{t("docs-api-requests.nothing_happens")}</h3>
 			<p>{t("docs-api-requests.the_request_may_be_turned_off")}</p>
-			<h3>{t("docs-api-requests.still_stuck")}</h3>
+			<h3 id="still-stuck">{t("docs-api-requests.still_stuck")}</h3>
 			<p>
 				{rich("docs-api-requests.look_at_the_other_questions_and", [<Link key={0} to="/docs/faq" />, <a key={1} href="https://github.com/alexistb2904/DashHub/issues" />])}
 			</p>

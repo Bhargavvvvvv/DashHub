@@ -1,4 +1,5 @@
 import { env } from "../../../server/env";
+import { Anchor } from "../../components/Anchor";
 import { AskUs } from "../../components/AskUs";
 import { Icon } from "../../components/Icon";
 import { SiteSearch } from "../../components/SiteSearch";
@@ -72,7 +73,10 @@ export default function Docs() {
 			</header>
 
 			<section className="docs-start" aria-labelledby="start">
-				<h2 id="start">{t("docs.start_here")}</h2>
+				<h2 id="start">
+					{t("docs.start_here")}
+					<Anchor id="start" />
+				</h2>
 				<div className="docs-start-grid">
 					<Link to={lead.to} className="docs-feature main">
 						<span className="docs-glyph">
@@ -105,7 +109,10 @@ export default function Docs() {
 			</section>
 
 			<section className="docs-ideas" aria-labelledby="ideas">
-				<h2 id="ideas">{t("docs.ideas")}</h2>
+				<h2 id="ideas">
+					{t("docs.ideas")}
+					<Anchor id="ideas" />
+				</h2>
 				<div>
 					{of("ideas").map((g, i) => (
 						<Link key={g.to} to={g.to}>
@@ -122,7 +129,10 @@ export default function Docs() {
 			{SECTIONS.map((s) => (
 				<section key={s.id} className="docs-section" aria-labelledby={s.id}>
 					<div className="docs-section-head">
-						<h2 id={s.id}>{t(s.title)}</h2>
+						<h2 id={s.id}>
+							{t(s.title)}
+							<Anchor id={s.id} />
+						</h2>
 						<p>{t(s.text)}</p>
 					</div>
 					<ul className="docs-rows">

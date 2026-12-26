@@ -1,8 +1,9 @@
 import { env } from "../../../server/env";
+import { DocCodeBlock } from "../../components/DocCodeBlock";
 import { DocPage } from "../../components/DocPage";
 import { article, crumbs, howTo, seo } from "../../seo";
 import type { Route } from "./+types/android";
-import { rich, t } from "../../i18n";
+import { lang, rich, t } from "../../i18n";
 import { Link } from "../../link";
 
 const PATH = "/docs/android";
@@ -12,7 +13,7 @@ const DESCRIPTION = "docs-android.the_free_dashhub_companion_turns_an";
 const CONTENTS: [string, string][] = [
 	["install", "docs-android.get_the_app"],
 	["pair", "docs-android.pair_over_wi_fi"],
-	["usb", "docs-android.install_it_with_a_usb_cable"],
+	["usb", "docs-android.connect_with_a_usb_cable"],
 	["android-23-to-44", "docs-android.android_2_3_to_4_4"],
 	["dedicated", "docs-android.set_up_a_dedicated_screen"],
 	["manage", "docs-android.manage_the_screen_from_your_pc"],
@@ -79,14 +80,53 @@ export default function AndroidGuide() {
 				<li>{rich("docs-android.back_on_the_pc_choose_what", [<strong key={0} />, <strong key={1} />])}</li>
 			</ol>
 
-			<h2 id="usb">{t("docs-android.install_it_with_a_usb_cable")}</h2>
-			<p>{t("docs-android.if_the_phone_doesnt_have_the")}</p>
+			<h2 id="usb">{t("docs-android.connect_with_a_usb_cable")}</h2>
+			<p>{t("docs-android.usb_intro")}</p>
+			<p>{rich("docs-android.usb_words", [<strong key={0} />, <strong key={1} />])}</p>
+
+			<h3 id="usb-pc">{t("docs-android.usb_step_pc")}</h3>
+			<p>{rich("docs-android.usb_open_guide", [<strong key={0} />, <strong key={1} />])}</p>
+			<p>{rich("docs-android.usb_tool_windows", [<strong key={0} />])}</p>
+			<DocCodeBlock>winget install -e --id Google.PlatformTools</DocCodeBlock>
+			<p>{rich("docs-android.usb_tool_mac", [<a key={0} href="https://brew.sh" target="_blank" rel="noopener" />])}</p>
+			<DocCodeBlock>brew install --cask android-platform-tools</DocCodeBlock>
+			<p>{rich("docs-android.usb_tool_linux", [<a key={0} href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener" />])}</p>
+
+			<h3 id="usb-debugging">{t("docs-android.usb_step_debugging")}</h3>
+			<p>{t("docs-android.usb_debugging_why")}</p>
 			<ol>
-				<li>{t("docs-android.plug_the_phone_into_the_pc")}</li>
-				<li>{rich("docs-android.on_the_pc_open_settings_companion_2", [<strong key={0} />, <strong key={1} />, <strong key={2} />])}.</li>
-				<li>{rich("docs-android.next_to_the_phone_choose_install", [<strong key={0} />])}</li>
+				<li>{rich("docs-android.usb_build_number", [<strong key={0} />, <strong key={1} />, <strong key={2} />])}</li>
+				<li>{t("docs-android.usb_seven_taps")}</li>
+				<li>{rich("docs-android.usb_developer_options", [<strong key={0} />, <strong key={1} />, <strong key={2} />])}</li>
+				<li>{rich("docs-android.usb_turn_on", [<strong key={0} />, <strong key={1} />])}</li>
 			</ol>
-			<p>{rich("docs-android.wireless_debugging_android_11_or_later", [<strong key={0} />])}</p>
+			<p>{rich("docs-android.usb_guides", [<a key={0} href={`https://developer.android.com/studio/debug/dev-options?hl=${lang()}`} target="_blank" rel="noopener" />])}</p>
+
+			<h3 id="usb-first">{t("docs-android.usb_step_first")}</h3>
+			<ol>
+				<li>{t("docs-android.usb_unlock_plug")}</li>
+				<li>{rich("docs-android.usb_allow", [<strong key={0} />, <strong key={1} />])}</li>
+				<li>{t("docs-android.usb_appears")}</li>
+			</ol>
+
+			<h3 id="usb-open">{t("docs-android.usb_step_open")}</h3>
+			<ol>
+				<li>{rich("docs-android.usb_install", [<strong key={0} />])}</li>
+				<li>{rich("docs-android.usb_launch", [<strong key={0} />])}</li>
+				<li>{t("docs-android.usb_confirm")}</li>
+			</ol>
+
+			<h3 id="usb-again">{t("docs-android.usb_step_again")}</h3>
+			<p>{rich("docs-android.usb_again", [<strong key={0} />, <strong key={1} />, <strong key={2} />, <strong key={3} />])}</p>
+			<p>{t("docs-android.usb_turn_off")}</p>
+
+			<h3 id="usb-wireless">{t("docs-android.usb_step_wireless")}</h3>
+			<p>{rich("docs-android.usb_wireless", [<a key={0} href="#pair" />])}</p>
+			<ol>
+				<li>{rich("docs-android.usb_wireless_phone", [<strong key={0} />, <strong key={1} />])}</li>
+				<li>{rich("docs-android.usb_wireless_pair", [<strong key={0} />, <strong key={1} />])}</li>
+				<li>{rich("docs-android.usb_wireless_connect", [<strong key={0} />, <strong key={1} />])}</li>
+			</ol>
 
 			<h2 id="android-23-to-44">{t("docs-android.android_2_3_to_4_4")}</h2>
 			<p>{t("docs-android.the_companion_app_doesnt_install_on")}</p>
@@ -117,7 +157,10 @@ export default function AndroidGuide() {
 				<li>{rich("docs-android.the_code_will_not_scan_paste", [<strong key={0} />])}</li>
 				<li>{rich("docs-android.the_dashboard_will_not_connect_check", [<strong key={0} />])}</li>
 				<li>{rich("docs-android.the_buttons_do_nothing_when_tapped", [<strong key={0} />, <strong key={1} />, <strong key={2} />])}.</li>
-				<li>{rich("docs-android.dashhub_cant_install_the_app_over", [<strong key={0} />, <strong key={1} />])}</li>
+				<li>
+					{rich("docs-android.usb_not_seen", [<strong key={0} />, <a key={1} href="https://developer.android.com/studio/run/oem-usb" target="_blank" rel="noopener" />])}
+				</li>
+				<li>{rich("docs-android.usb_no_prompt", [<strong key={0} />, <strong key={1} />])}</li>
 			</ul>
 		</DocPage>
 	);

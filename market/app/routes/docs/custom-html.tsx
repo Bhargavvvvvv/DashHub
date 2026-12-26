@@ -247,7 +247,7 @@ export default function CustomHtmlGuide() {
 			<h2 id="values">{t("docs-custom-html.read_variables")}</h2>
 			<p>{rich("docs-custom-html.the_page_gets_dashhubs_variables_in", [<code key={0} />, <code key={1} />])}</p>
 			<DocCodeBlock language="JavaScript">{ON}</DocCodeBlock>
-			<h3>{t("docs-custom-html.which_variables_reach_the_page")}</h3>
+			<h3 id="which-variables-reach-the-page">{t("docs-custom-html.which_variables_reach_the_page")}</h3>
 			<ul>
 				<li>{rich("docs-custom-html.the_ones_your_code_writes_in", [<code key={0} />])}</li>
 				<li>{rich("docs-custom-html.the_ones_you_add_under_state", [<strong key={0} />])}</li>
@@ -258,7 +258,7 @@ export default function CustomHtmlGuide() {
 				<Icon name="info" size={18} />
 				<span>{rich("docs-custom-html.write_names_whole_dashhub_cant_spot", [<strong key={0} />, <code key={1} />, <strong key={2} />])}</span>
 			</p>
-			<h3>{t("docs-custom-html.find_a_variables_name")}</h3>
+			<h3 id="find-a-variables-name">{t("docs-custom-html.find_a_variables_name")}</h3>
 			<p>
 				{rich("docs-custom-html.click_insert_a_variable_in_the", [
 					<strong key={0} />,
@@ -335,7 +335,7 @@ export default function CustomHtmlGuide() {
 			<p>{t("docs-custom-html.your_code_can_say_what_it")}</p>
 			<DocCodeBlock language="HTML">{MANIFEST}</DocCodeBlock>
 			<p>{rich("docs-custom-html.dashhub_reads_the_block_as_plain", [<code key={0} />])}</p>
-			<h3>{t("docs-custom-html.actions_2")}</h3>
+			<h3 id="actions">{t("docs-custom-html.actions_2")}</h3>
 			<p>{rich("docs-custom-html.each_entry_is_an_action_written", [<code key={0} />, <code key={1} />, <Link key={2} to="/docs/widgets" />])}</p>
 			<ul>
 				<li>{rich("docs-custom-html.the_editor_shows_what_the_code", [<strong key={0} />, <strong key={1} />])}</li>
@@ -345,7 +345,7 @@ export default function CustomHtmlGuide() {
 				<Icon name="shield" size={18} />
 				<span>{rich("docs-custom-html.actions_that_can_change_your_pc", [<strong key={0} />])}</span>
 			</p>
-			<h3>{t("docs-custom-html.settings")}</h3>
+			<h3 id="manifest-settings">{t("docs-custom-html.settings")}</h3>
 			<p>
 				{rich("docs-custom-html.each_entry_becomes_a_field_under", [
 					<strong key={0} />,
@@ -464,10 +464,10 @@ export default function CustomHtmlGuide() {
 			</DocTable>
 
 			<h2 id="examples">{t("docs-custom-html.examples")}</h2>
-			<h3>{t("docs-custom-html.a_player_with_its_own_keys")}</h3>
+			<h3 id="a-player-with-its-own-keys">{t("docs-custom-html.a_player_with_its_own_keys")}</h3>
 			<p>{rich("docs-custom-html.three_buttons_each_running_its_own", [<code key={0} />])}</p>
 			<DocCodeBlock language="HTML">{PLAYER}</DocCodeBlock>
-			<h3>{t("docs-custom-html.a_gauge_you_set_up_from")}</h3>
+			<h3 id="a-gauge-you-set-up-from">{t("docs-custom-html.a_gauge_you_set_up_from")}</h3>
 			<p>
 				{rich("docs-custom-html.this_one_has_no_action_and", [
 					<strong key={0} />,
@@ -619,7 +619,7 @@ export default function CustomHtmlGuide() {
 				</tbody>
 			</DocTable>
 			<p>{rich("docs-custom-html.each_setting_has_a_key_a", [<code key={0} />, <code key={1} />, <code key={2} />, <code key={3} />, <code key={4} />])}</p>
-			<h3>{t("docs-custom-html.limits")}</h3>
+			<h3 id="limits">{t("docs-custom-html.limits")}</h3>
 			<ul>
 				<li>{t("docs-custom-html.up_to_32_actions_and_24")}</li>
 				<li>{rich("docs-custom-html.a_key_starts_with_a_letter", [<code key={0} />, <code key={1} />])}</li>
@@ -646,9 +646,9 @@ export default function CustomHtmlGuide() {
 				<li>{t("docs-custom-html.it_only_sees_the_variables_you")}</li>
 				<li>{t("docs-custom-html.only_the_pc_can_change_the")}</li>
 			</ul>
-			<h3>{t("docs-custom-html.your_own_code")}</h3>
+			<h3 id="your-own-code">{t("docs-custom-html.your_own_code")}</h3>
 			<p>{rich("docs-custom-html.code_you_type_or_paste_in", [<strong key={0} />])}</p>
-			<h3>{t("docs-custom-html.code_from_someone_else")}</h3>
+			<h3 id="code-from-someone-else">{t("docs-custom-html.code_from_someone_else")}</h3>
 			<p>{rich("docs-custom-html.a_widget_added_from_the_market", [<Link key={0} to="/docs/widgets#html" />])}</p>
 			<p>{rich("docs-custom-html.webrtc_is_off_for_shared_code", [<a key={0} href="#permissions" />, <strong key={1} />, <code key={2} />])}</p>
 			<p>{t("docs-custom-html.the_variables_you_share_still_matter")}</p>
@@ -662,19 +662,19 @@ export default function CustomHtmlGuide() {
 			<p>{rich("docs-custom-html.to_show_an_existing_site_rather", [<strong key={0} />, <strong key={1} />])}</p>
 
 			<h2 id="trouble">{t("docs-custom-html.if_something_goes_wrong")}</h2>
-			<h3>{t("docs-custom-html.a_variable_stays_empty")}</h3>
+			<h3 id="a-variable-stays-empty">{t("docs-custom-html.a_variable_stays_empty")}</h3>
 			<p>{rich("docs-custom-html.check_the_name_in_insert_a", [<strong key={0} />, <strong key={1} />])}</p>
-			<h3>{t("docs-custom-html.nothing_shows_on_the_tile")}</h3>
+			<h3 id="nothing-shows-on-the-tile">{t("docs-custom-html.nothing_shows_on_the_tile")}</h3>
 			<p>{rich("docs-custom-html.open_the_large_editor_and_read", [<strong key={0} />])}</p>
-			<h3>{t("docs-custom-html.a_tap_does_nothing")}</h3>
+			<h3 id="a-tap-does-nothing">{t("docs-custom-html.a_tap_does_nothing")}</h3>
 			<ul>
 				<li>{t("docs-custom-html.taps_do_nothing_in_the_editor")}</li>
 				<li>{rich("docs-custom-html.check_that_the_widget_has_actions", [<strong key={0} />])}</li>
 				<li>{rich("docs-custom-html.with_dashhub_press_n_check_that", [<code key={0} />, <code key={1} />])}.</li>
 			</ul>
-			<h3>{t("docs-custom-html.a_shared_widget_cant_load_something")}</h3>
+			<h3 id="a-shared-widget-cant-load-something">{t("docs-custom-html.a_shared_widget_cant_load_something")}</h3>
 			<p>{rich("docs-custom-html.select_it_in_the_editor_the", [<strong key={0} />])}</p>
-			<h3>{t("docs-custom-html.still_stuck")}</h3>
+			<h3 id="still-stuck">{t("docs-custom-html.still_stuck")}</h3>
 			<p>
 				{rich("docs-custom-html.look_at_the_other_questions_and", [<Link key={0} to="/docs/faq" />, <a key={1} href="https://github.com/alexistb2904/DashHub/issues" />])}
 			</p>
