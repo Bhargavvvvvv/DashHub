@@ -485,27 +485,6 @@ export function compositionAt({ timeline }, pos) {
 	return timeline[low - 1]?.cues ?? EMPTY;
 }
 
-const audio = {
-	users: new Set(),
-	source: null,
-	subscribe(listen) {
-		this.users.add(listen);
-		if (!this.source) {
-			this.source = new EventSource("/api/audio");
-			this.source.addEventListener("audio", ({ data }) => {
-				const values = JSON.parse(data);
-				if (values.length === 18) for (const user of this.users) user(values);
-			});
-		}
-		return () => {
-			this.users.delete(listen);
-			if (this.users.size) return;
-			this.source.close();
-			this.source = null;
-		};
-	},
-};
-
 function node(parent, className, tag = "span") {
 	const el = document.createElement(tag);
 	el.className = className;
@@ -647,11 +626,11 @@ function mount(stage, plan, latest) {
 	for (const light of lights) light.width = light.height = 48;
 	let pulses = [];
 	const slots = Object.fromEntries(["main", "partner", "back-top", "back-bottom"].map((kind) => [kind, { kind, stage: band, lanes: [], front: null }]));
-	const dots = node(band, "dy-interlude");
-	dots.hidden = true;
-	const dotMotions = [];
-	for (const el of [...glows.map((glow) => glow.el), thump, ring, dots]) el.setAttribute("aria-hidden", "true");
-	for (let i = 0; i < 3; i++) node(dots, "dy-dot");
+	const pause = node(band, "dy-interlude");
+	pause.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3V17C20 19.2091 18.2091 21 16 21C13.7909 21 12 19.2091 12 17C12 14.7909 13.7909 13 16 13C16.7286 13 17.4117 13.1948 18 13.5351V5H9V17C9 19.2091 7.20914 21 5 21C2.79086 21 1 19.2091 1 17C1 14.7909 2.79086 13 5 13C5.72857 13 6.41165 13.1948 7 13.5351V3H20ZM5 19C6.10457 19 7 18.1046 7 17C7 15.8954 6.10457 15 5 15C3.89543 15 3 15.8954 3 17C3 18.1046 3.89543 19 5 19ZM16 19C17.1046 19 18 18.1046 18 17C18 15.8954 17.1046 15 16 15C14.8954 15 14 15.8954 14 17C14 18.1046 14.8954 19 16 19Z"/></svg>';
+	pause.hidden = true;
+	const pauseMotions = [];
+	for (const el of [...glows.map((glow) => glow.el), thump, ring, pause]) el.setAttribute("aria-hidden", "true");
 
 	const mediaQuery = matchMedia("(prefers-reduced-motion: reduce)");
 	const containers = [];
@@ -1122,22 +1101,17 @@ function mount(stage, plan, latest) {
 		const found = composition.length ? null : plan.breaks.find(({ start, end }) => start <= pos && end > pos + (shownBreak ? 0 : 0.4)) ?? null;
 		if (found === shownBreak && !(jumped && found)) return found;
 		shownBreak = found;
-		for (const motion of dotMotions.splice(0)) motion.cancel();
-		dots.hidden = !found || reduced;
-		if (dots.hidden) return found;
+		for (const motion of pauseMotions.splice(0)) motion.cancel();
+		pause.hidden = !found;
+		if (!found || reduced) return found;
 		const length = found.end - found.start;
 		const at = (seconds) => clamp(seconds / length);
-		dotMotions.push(
-			animate(dots, [{ offset: 0, opacity: 0, transform: "scale(.6)" }, { offset: at(0.6), opacity: 1, transform: "none" }, { offset: at(length - 0.45), opacity: 1, transform: "none", easing: SOFT }, { offset: 1, opacity: 0, transform: "scale(1.9)" }], length, pos - found.start, playing),
-			...[...dots.children].map((dot, i) =>
-				animate(dot, [{ offset: 0, opacity: 0.22, transform: "scale(.75)" }, { offset: i / 3, opacity: 0.22, transform: "scale(.75)", easing: SOFT }, { offset: (i + 0.85) / 3, opacity: 1, transform: "scale(1.2)" }, { offset: (i + 1) / 3, opacity: 1, transform: "none" }, { offset: 1, opacity: 1, transform: "none" }], length, pos - found.start, playing)
-			)
-		);
+		pauseMotions.push(animate(pause, [{ offset: 0, opacity: 0 }, { offset: at(0.6), opacity: 1 }, { offset: at(length - 0.45), opacity: 1 }, { offset: 1, opacity: 0 }], length, pos - found.start, playing));
 		return found;
 	}
 
 	function everyMotion() {
-		return [...dotMotions, ...Object.values(slots).flatMap((slot) => slot.lanes.flatMap((lane) => [...lane.motions, ...lane.words.flatMap((visual) => visual.motions)]))];
+		return [...pauseMotions, ...Object.values(slots).flatMap((slot) => slot.lanes.flatMap((lane) => [...lane.motions, ...lane.words.flatMap((visual) => visual.motions)]))];
 	}
 
 	function draw() {
@@ -1249,7 +1223,7 @@ function mount(stage, plan, latest) {
 		const needsAudio = running && !preview && latest.current.withAudio && !reduced;
 		if (needsAudio && !releaseAudio) {
 			since = latest.current.now();
-			releaseAudio = audio.subscribe(hear);
+			releaseAudio = window.DashHub.hearSound(hear);
 		} else if (!needsAudio && releaseAudio) {
 			releaseAudio();
 			releaseAudio = null;

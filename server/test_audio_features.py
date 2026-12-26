@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dashhub.audio import AudioFeatures, Analyzer, RATE, FRAMES
 from dashhub.host import Host
-from dashhub.web import audio_events
+from dashhub.web import ScreenQueue, audio_events
 
 
 def signal(frequency, gain=0.3, stereo=1):
@@ -88,21 +88,27 @@ async def check_service():
         assert features.task and not features.task.done()
     assert stops == 1 and features.task is None
 
+    page, other = ScreenQueue(), ScreenQueue()
+    page.tab, other.tab = "page", "other"
+    page.ip = other.ip = "127.0.0.1"
     app = web.Application()
-    app["host"] = SimpleNamespace(audio=features)
-    app["settings"] = {}
-    app.router.add_get("/api/audio", audio_events)
+    app["host"] = SimpleNamespace(audio=features, clients={page, other})
+    app.router.add_post("/api/audio", audio_events)
     async with TestClient(TestServer(app)) as client:
-        assert (await client.get("/api/audio")).status == 406
-        headers = {"Accept": "text/event-stream"}
-        assert (await client.get("/api/audio", headers={**headers, "Sec-Fetch-Site": "cross-site"})).status == 406
-        async with client.get("/api/audio", headers=headers) as response:
-            assert response.headers["Content-Type"] == "text/event-stream"
-            assert await asyncio.wait_for(response.content.readline(), 2) == b"event: audio\n"
-            sample = json.loads((await response.content.readline())[6:])
-            assert sample[0] == "Song|Artist"
-            assert len(sample) == 18 and all(isinstance(value, (int, float)) for value in sample[1:])
-            await features.close()
+        assert (await client.post("/api/audio", json={"tab": "page", "on": True})).status == 200
+        kind, sample = await asyncio.wait_for(page.get(), 2)
+        assert kind == "audio" and sample[0] == "Song|Artist"
+        assert len(sample) == 18 and all(isinstance(value, (int, float)) for value in sample[1:])
+        await asyncio.sleep(.35)
+        assert page.qsize() == 1, "a page that stopped reading keeps only the last measure"
+        for n in range(50):
+            page.put_nowait(("state", {"n": n}))
+            page.put_nowait(("audio", [n]))
+        assert page.qsize() <= 2, "the sound keeps the readings of a stalled page in one message"
+        assert other.empty(), "only the page that asked hears the sound"
+        await client.post("/api/audio", json={"tab": "page", "on": False})
+        await asyncio.sleep(.05)
+        assert not features.listeners
     assert starts == stops == 2
 
 

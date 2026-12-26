@@ -22,21 +22,23 @@ LINE = {"synced": True, "words": False, "lines": [[1, "Rush (go)"], [2, "All the
 PLAIN = {"synced": False, "lines": [[None, "A plain song"], [None, "A second line"]]}
 SIM_AUDIO = """
 (() => {
-  const Native = window.EventSource;
+  const Native = window.EventSource, send = window.fetch;
   const subscriptions = window.dynamicStreams = new Set();
-  window.EventSource = class extends EventTarget {
+  let events;
+  window.EventSource = class {
     static CLOSED = Native.CLOSED;
     constructor(url) {
-      super();
-      if (url !== "/api/audio") {
-        const source = new Native(url);
-        const listen = source.addEventListener.bind(source);
-        source.addEventListener = (name, ...args) => { if (name !== "state") listen(name, ...args); };
-        return source;
-      }
-      subscriptions.add(this);
+      const source = events = new Native(url);
+      const listen = source.addEventListener.bind(source);
+      source.addEventListener = (name, ...args) => { if (name !== "state") listen(name, ...args); };
+      return source;
     }
-    close() { subscriptions.delete(this); }
+  };
+  window.fetch = async (url, options) => {
+    if (url !== "/api/audio") return send(url, options);
+    if (JSON.parse(options.body).on) subscriptions.add(events);
+    else subscriptions.delete(events);
+    return new Response("{}");
   };
 })();
 """

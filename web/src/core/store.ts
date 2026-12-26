@@ -766,6 +766,28 @@ async function reloadWhenBack(away: boolean) {
 	else setTimeout(() => void reloadWhenBack(away), 5000);
 }
 
+type Hear = (values: any[]) => void;
+const hearing = new Set<Hear>();
+let asked: Promise<unknown> = Promise.resolve();
+// One request at a time, each saying what is true when it leaves: "off" arriving after "on" would leave the lyrics without sound.
+const askSound = () =>
+	(asked = asked.then(() =>
+		fetch("/api/audio", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ tab: TAB, on: hearing.size > 0 }),
+			signal: AbortSignal.timeout(10_000),
+		}).catch(() => {})
+	));
+/** The measures of what this computer plays, ten times a second, until the returned function is called. */
+export function hearSound(user: Hear) {
+	hearing.add(user);
+	if (hearing.size === 1) void askSound();
+	return () => {
+		if (hearing.delete(user) && !hearing.size) void askSound();
+	};
+}
+
 function listen(sounds: boolean) {
 	lastHeard = performance.now();
 	const query = new URLSearchParams(location.search);
@@ -795,7 +817,12 @@ function listen(sounds: boolean) {
 		online.value = true;
 		muted = false;
 		link.value = "up";
+		if (hearing.size) void askSound();
 	};
+	source.addEventListener("audio", (e) => {
+		const values = JSON.parse((e as MessageEvent).data);
+		for (const user of hearing) user(values);
+	});
 	source.onerror = () => {
 		online.value = false;
 		eventStreamClosed = source.readyState === EventSource.CLOSED;

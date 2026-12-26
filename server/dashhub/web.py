@@ -86,7 +86,27 @@ class ScreenQueue(asyncio.Queue):
     """What a screen has yet to receive. Readings that wait join in one message, so a screen that stopped reading
     (asleep, out of Wi-Fi) holds the last ones and not every one since."""
 
+    hearing = None
+
+    def listen(self, audio):
+        """The sound comes with everything else: a browser opens six connections to an address in all its windows, and a stream
+        of its own per page left none for the rest."""
+        if self.hearing:
+            self.hearing.cancel()
+        self.hearing = asyncio.create_task(self._hear(audio)) if audio else None
+
+    async def _hear(self, audio):
+        async with audio.listen() as frames:
+            while (frame := await frames.get()) is not None:
+                self.put_nowait(("audio", frame))
+
     def _put(self, item):
+        if item[0] == "audio":
+            # In the place of the one that waits: always last, it would keep the readings around it from joining.
+            for i, waiting in enumerate(self._queue):
+                if waiting[0] == "audio":
+                    self._queue[i] = item
+                    return
         if item[0] == "state" and self._queue and self._queue[-1][0] == "state":
             self._queue[-1] = ("state", {**self._queue[-1][1], **item[1]})
         else:
@@ -198,6 +218,7 @@ async def events(req):
     except (ConnectionResetError, asyncio.CancelledError):
         pass
     finally:
+        queue.listen(None)
         host.clients.discard(queue)
         _viewers_changed(req.app)
         viewers[req.remote] -= 1
@@ -249,28 +270,16 @@ def _screen_deck(cfg, role, req, rev=None, machine=None, name=None):
     return out
 
 
-@routes.get("/api/audio")
+@routes.post("/api/audio")
 async def audio_events(req):
-    if "text/event-stream" not in req.headers.get("Accept", "") or req.headers.get("Sec-Fetch-Site") == "cross-site":
-        raise web.HTTPNotAcceptable()
-    host = _host(req)
-    resp = web.StreamResponse(headers={"Content-Type": "text/event-stream", "Cache-Control": "no-store"})
-    await resp.prepare(req)
-    try:
-        async with host.audio.listen() as frames:
-            while access(req.app["settings"], req.remote) != "none" and _session_alive(req):
-                try:
-                    async with asyncio.timeout(2):
-                        frame = await frames.get()
-                except asyncio.TimeoutError:
-                    await resp.write(b": audio\n\n")
-                    continue
-                if frame is None:
-                    break
-                await resp.write(_sse("audio", frame))
-    except (ConnectionResetError, asyncio.CancelledError):
-        pass
-    return resp
+    """A page that shows lyrics asks for the sound measures, and says when it no longer needs them."""
+    body = await req.json()
+    if not isinstance(body, dict):
+        raise web.HTTPBadRequest()
+    for queue in _host(req).clients:
+        if body.get("tab") and getattr(queue, "tab", None) == body["tab"] and queue.ip == req.remote:
+            queue.listen(_host(req).audio if body.get("on") is True else None)
+    return web.json_response({"ok": True})
 
 
 @routes.post("/api/feeds/open")

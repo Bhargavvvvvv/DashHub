@@ -157,6 +157,8 @@ async def test_over_http():
             assert (await asks(ip, "GET", "/api/admin/canvases")).status == 403, "the list of screens is the owner's"
             assert (await asks(ip, "PUT", "/api/admin/deck", json=host.deck)).status == 403
 
+        assert (await asks(view, "POST", "/api/audio", json={"tab": "none", "on": True})).status == 200, "a screen that only looks shows lyrics too"
+        assert (await asks(stranger, "POST", "/api/audio", json={"tab": "none", "on": True})).status == 403
         said = {"page": "p1", "profile": None, "asleep": False}
         assert (await asks(view, "POST", "/api/screen", json={**said, "size": [600, 960, 2]})).status == 200
         path, good = app["sizes"].path, {"p": [600, 960, 2], "now": "p"}

@@ -785,17 +785,13 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 14px;
-	gap: clamp(10px, 4cqh, 26px);
+	color: var(--dy-accent);
 }
 
-.dy-dot {
-	width: 14px;
-	width: clamp(9px, 7cqh, 26px);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: var(--dy-accent);
-	opacity: 0.22;
+.dy-interlude svg {
+	width: 40px;
+	width: clamp(28px, 22cqh, 88px);
+	opacity: 0.6;
 }
 
 .dy-main {
