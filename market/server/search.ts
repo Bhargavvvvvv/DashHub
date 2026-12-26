@@ -18,7 +18,7 @@ const guides = (): Entry[] =>
 		to: g.to,
 		title: t(g.title),
 		text: t(g.text),
-		body: g.to === "/docs/faq" ? "" : stringsIn(g.to.slice(1).replaceAll("/", "-")).join(" "),
+		body: g.to === "/docs/faq" ? "" : `${stringsIn(g.to.slice(1).replaceAll("/", "-")).join(" ")} ${("words" in g && g.words) || ""}`,
 	}));
 
 const questions = (): Entry[] =>

@@ -2949,6 +2949,27 @@ dialog.lightbox form {
 	font-weight: 500;
 }
 
+.apple-models {
+	display: grid;
+	gap: 14px;
+	margin: 0;
+	font-size: 15px;
+}
+
+.apple-models dt {
+	color: var(--on-accent);
+	font-weight: 500;
+}
+
+.apple-models dd {
+	margin: 2px 0 0;
+	color: var(--text-2);
+}
+
+.prose .apple-models {
+	margin: 16px 0;
+}
+
 .docs-start {
 	margin-top: 40px;
 }

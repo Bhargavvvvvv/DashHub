@@ -46,7 +46,7 @@ function Player({ pc, send, live }: { pc: Pc; send: Send; live: boolean }) {
 		return () => clearInterval(id);
 	}, [pc.pos, pc.at, pc.playing, pc.title, live]);
 	return (
-		<Window name={t("home.music")} className={`player${pc.playing ? "" : " paused"}`}>
+		<Window name="Spotify" className={`player${pc.playing ? "" : " paused"}`}>
 			<img src={pc.art} width="600" height="600" alt="" />
 			<div className="player-side">
 				<strong>{pc.title}</strong>
@@ -162,17 +162,164 @@ function Terminal({ pc }: { pc: Pc }) {
 	);
 }
 
-/* Counts down from the moment the scene goes on, like the timer source of a real stream. */
-/* An app fills its window with its icon while it starts, a game with its picture. */
-function Opened({ app }: { app: string }) {
-	const name = APPS[app];
+const GAMES = [
+	["elden-ring", "Elden Ring"],
+	["counter-strike-2", "Counter-Strike 2"],
+	["dota-2", "Dota 2"],
+	["rust", "Rust"],
+	["valheim", "Valheim"],
+	["team-fortress-2", "Team Fortress 2"],
+	["garrys-mod", "Garry's Mod"],
+];
+
+function Steam({ send }: { send: Send }) {
 	return (
-		<Window name={name} className={app === "elden-ring.webp" ? "opened game" : "opened"}>
-			{app === "elden-ring.webp" ? <img src="/home/elden-ring.webp" width="992" height="620" alt="" /> : <img src={`/home/logos/${app}`} width="96" height="96" alt="" />}
-			<strong>{name}</strong>
+		<Window name="Steam" className="steam">
+			<ul>
+				{GAMES.map(([id, name], i) => (
+					<li key={id} className={i ? undefined : "on"}>
+						<img src={i ? `/home/apps/${id}.webp` : "/home/logos/elden-ring.webp"} width="144" height="144" alt="" />
+						{name}
+					</li>
+				))}
+			</ul>
+			<div>
+				<img src="/home/elden-ring.webp" width="992" height="620" alt="" />
+				<strong>Elden Ring</strong>
+				<button type="button" className="pc-key" onClick={() => send({ run: { do: "windows.open", path: "elden-ring.webp" } })}>
+					<Icon name="play" />
+					{t("home.play_game")}
+				</button>
+			</div>
 		</Window>
 	);
 }
+
+const CODE = [
+	"export async function retry(run, tries) {",
+	"  for (let n = 1; ; n++) {",
+	"    try {",
+	"      return await run();",
+	"    } catch (error) {",
+	"      if (n === tries) throw error;",
+	"      await wait(2 ** n * 100);",
+	"    }",
+	"  }",
+	"}",
+];
+const KEYWORDS = /\b(export|async|function|for|let|try|return|await|catch|if|throw)\b/;
+
+function Code() {
+	return (
+		<Window name="retry.ts, storefront, VS Code" className="code">
+			<ul>
+				{["cart.ts", "checkout.ts", "retry.ts", "retry.test.ts", "package.json"].map((file) => (
+					<li key={file} className={file === "retry.ts" ? "on" : undefined}>
+						{file}
+					</li>
+				))}
+			</ul>
+			<ol>
+				{CODE.map((line, n) => (
+					<li key={n}>{line.split(KEYWORDS).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part))}</li>
+				))}
+			</ol>
+		</Window>
+	);
+}
+
+const VIDEOS = [
+	["get-lucky", "Get Lucky", "Daft Punk"],
+	["as-it-was", "As It Was", "Harry Styles"],
+	["viva-la-vida", "Viva La Vida", "Coldplay"],
+	["sunflower", "Sunflower", "Post Malone, Swae Lee"],
+];
+
+function Video() {
+	return (
+		<Window name="YouTube" className="video">
+			<div>
+				<div className="video-screen">
+					<img src="/home/elden-ring.webp" width="992" height="620" alt="" />
+					<Icon name="play" />
+					<div className="seek">
+						<b style={{ transform: "scaleX(0.35)" }} />
+					</div>
+				</div>
+				<strong>Elden Ring</strong>
+				<span>Bandai Namco</span>
+			</div>
+			<ul>
+				{VIDEOS.map(([cover, title, artist]) => (
+					<li key={cover}>
+						<img src={`/home/covers/${cover}.webp`} width="600" height="600" alt="" />
+						<span>
+							<b>{title}</b>
+							{artist}
+						</span>
+					</li>
+				))}
+			</ul>
+		</Window>
+	);
+}
+
+/* Figma and Photoshop: the picture being worked on, and its layers. */
+function Drawing({ name, className, layers, children }: { name: string; className: string; layers: string[]; children: React.ReactNode }) {
+	return (
+		<Window name={name} className={`drawing ${className}`}>
+			<div className="canvas">{children}</div>
+			<ul>
+				<li>
+					<b>{t("home.layers")}</b>
+				</li>
+				{layers.map((layer, i) => (
+					<li key={layer} className={i ? undefined : "on"}>
+						{layer}
+					</li>
+				))}
+			</ul>
+		</Window>
+	);
+}
+
+/* What an app shows once the deck has opened it. */
+function Opened({ app, pc, send, live }: { app: string; pc: Pc; send: Send; live: boolean }) {
+	switch (app) {
+		case "spotify.svg":
+			return <Player pc={pc} send={send} live={live} />;
+		case "discord.svg":
+			return <Voice pc={pc} send={send} />;
+		case "steam.svg":
+			return <Steam send={send} />;
+		case "vs-code.svg":
+			return <Code />;
+		case "youtube.svg":
+			return <Video />;
+		case "figma.svg":
+			return (
+				<Drawing name="DashHub, Figma" className="figma" layers={[t("home.start"), t("home.music"), t("home.volume")]}>
+					<img src={`/home/deck-${lang()}-360.webp`} width="360" height="676" alt="" />
+					<img src={`/home/reel/${lang()}-music.webp`} width="460" height="864" alt="" />
+				</Drawing>
+			);
+		case "photoshop.svg":
+			return (
+				<Drawing name="sunset.psd, Photoshop" className="photoshop" layers={[t("home.layer_sky"), t("home.layer_mountains"), t("home.layer_lake")]}>
+					<img src="/home/wallpaper.webp" width="1200" height="750" alt="" />
+				</Drawing>
+			);
+		default:
+			return (
+				<Window name={APPS[app]} className="game">
+					<img src="/home/elden-ring.webp" width="992" height="620" alt="" />
+				</Window>
+			);
+	}
+}
+
+/* The icon of the dock that stands for an app. */
+const DOCKED: Record<string, string> = { "spotify.svg": "music", "discord.svg": "discord", "steam.svg": "apps" };
 
 function House({ pc }: { pc: Pc }) {
 	const rows: [IconName, string, string, boolean][] = [
@@ -236,22 +383,23 @@ export function Desktop({ pc, chapter, send, live, still }: { pc: Pc; chapter: s
 		return () => clearTimeout(id);
 	}, [flyout, pc.volume, pc.silent]);
 
+	const docked = (chapter === "start" && (player ? "music" : DOCKED[opened(pc)])) || chapter;
 	return (
 		<div className="pc" role="group" aria-label={t("home.pc_label")}>
 			<div className="pc-screen" data-power={power}>
 				<img className="paper" src="/home/wallpaper.webp" width="1200" height="750" alt="" />
 				<div className="pc-stage" key={`${chapter}-${pc.times}`} inert={still || !!power}>
-					{chapter === "start" && (player ? <Player pc={pc} send={send} live={live} /> : <Opened app={opened(pc) || "elden-ring.webp"} />)}
+					{chapter === "start" && (player ? <Player pc={pc} send={send} live={live} /> : <Opened app={opened(pc) || "elden-ring.webp"} pc={pc} send={send} live={live} />)}
 					{chapter === "music" && <Player pc={pc} send={send} live={live} />}
 					{chapter === "discord" && (pc.asked === "open_channel" ? <Channel /> : <Voice pc={pc} send={send} />)}
 					{chapter === "agents" && <Terminal pc={pc} />}
-					{chapter === "apps" && <Opened app={opened(pc) || "spotify.svg"} />}
+					{chapter === "apps" && <Opened app={opened(pc) || "steam.svg"} pc={pc} send={send} live={live} />}
 					{chapter === "home" && <House pc={pc} />}
 				</div>
 				<div className="dock" aria-hidden="true">
 					<span>
 						{DOCK.map(([id, icon]) => (
-							<i key={id} className={id === chapter ? "on" : undefined}>
+							<i key={id} className={id === docked ? "on" : undefined}>
 								<Icon name={icon} />
 							</i>
 						))}

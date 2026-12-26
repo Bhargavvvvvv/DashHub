@@ -48,7 +48,7 @@ const SECTIONS: { id: string; title: string; text: string; items: Card[] }[] = [
 
 const POPULAR = [
 	["/docs/faq#which-screens", "docs.popular_screens"],
-	["/docs/browser", "docs.popular_ipad"],
+	["/docs/iphone-ipad", "docs.popular_ipad"],
 	["/docs/faq#refused", "docs.popular_refused"],
 	["/docs/faq#virus", "docs.popular_antivirus"],
 	["/docs/faq#data", "docs.popular_privacy"],

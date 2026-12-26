@@ -1,5 +1,6 @@
 import { t, demoUrl } from "../i18n";
 import { Link } from "../link";
+import { AppleModels } from "./AppleModels";
 import { Apps } from "./Apps";
 import { Features } from "./Features";
 import { Icon } from "./Icon";
@@ -101,10 +102,23 @@ export function LandingBody() {
 					<p className="links">
 						<Link to="/guides/old-phone-tablet-stream-deck">{t("home.guide_phone")}</Link>
 						<Link to="/guides/google-nest-hub-dashboard">{t("home.guide_nest")}</Link>
+						<Link to="/docs/iphone-ipad">{t("home.guide_apple")}</Link>
 						<Link to="/docs/browser">{t("home.guide_browser")}</Link>
 					</p>
 				</div>
 				<Shot name="screens" alt={t("home.screens_alt")} sizes="(max-width: 700px) 100vw, (max-width: 999px) 94vw, 62vw" />
+			</section>
+
+			<section className="apple" aria-labelledby="apple-title">
+				<div>
+					<h2 id="apple-title">{t("home.apple")}</h2>
+					<p>{t("home.apple_text")}</p>
+					<Link className="text-link" to="/docs/iphone-ipad">
+						{t("home.apple_guide")}
+						<Arrow />
+					</Link>
+				</div>
+				<AppleModels />
 			</section>
 
 			<section className="pair">

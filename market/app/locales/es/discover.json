@@ -58,7 +58,7 @@
 	"discover.can_it_stay_on_all_day": "¿Puede estar encendida todo el día?",
 	"discover.yes_with_the_companion_app_choose": "Sí, con la app Companion. Elige Pantalla dedicada y sigue encendida mientras está enchufada, y se atenúa a negro cuando nadie la toca. El brillo y el reposo se ajustan desde tu PC.",
 	"discover.does_it_work_on_an_iphone": "¿Funciona en un iPhone o un iPad?",
-	"discover.yes_in_safari_there_is_no": "Sí, en Safari. No hay app para iOS, así que abres la dirección que muestra DashHub y permites el dispositivo una vez. [Mira la guía del navegador](/docs/browser).",
+	"discover.yes_in_safari_there_is_no": "Sí, en Safari. No hay app para iOS, así que abres la dirección que muestra DashHub y permites el dispositivo una vez. [Mira la guía de iPhone y iPad](/docs/iphone-ipad).",
 	"discover.does_my_pc_need_to_be": "¿Tiene que estar encendido mi PC?",
 	"discover.yes_dashhub_runs_on_your_pc": "Sí. DashHub se ejecuta en tu PC y se encarga de cada acción, así que la pantalla solo funciona mientras el PC está activo.",
 	"discover.do_i_need_a_stream_deck": "¿Necesito un Stream Deck?",

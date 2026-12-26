@@ -170,6 +170,7 @@ const GROUPS: { id: string; icons: string[]; items: [id: string, to?: string][] 
 		icons: ["android", "apple", "googlechrome", "firefoxbrowser", "googlecast", "amazonalexa", "html5", "raspberrypi"],
 		items: [
 			["android", "/docs/android"],
+			["apple", "/docs/iphone-ipad"],
 			["browser", "/docs/browser"],
 			["cast", "/docs/cast"],
 			["automations"],

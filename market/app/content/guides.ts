@@ -1,11 +1,13 @@
 import type { IconName } from "../components/Icon";
+import { APPLE_MODELS } from "./apple";
 import { COMPARISONS, NEST_GUIDE, PHONE_GUIDE } from "./discover";
 
 export type Group = "start" | "apps" | "build" | "ideas";
-export type Card = { to: string; icon: IconName; title: string; text: string; group?: Group };
+export type Card = { to: string; icon: IconName; title: string; text: string; group?: Group; words?: string };
 
 export const GUIDES: Card[] = [
 	{ to: "/docs/android", icon: "phone", title: "docs.android_companion", text: "docs.pair_a_phone_or_tablet_over", group: "start" },
+	{ to: "/docs/iphone-ipad", icon: "phone", title: "docs.popular_ipad", text: "docs.iphone_ipad_text", group: "start", words: APPLE_MODELS.flatMap(([, models]) => models).join(" ") },
 	{ to: "/docs/browser", icon: "computer", title: "docs.open_it_in_a_browser", text: "docs.use_a_tablet_an_ipad_an", group: "start" },
 	{ to: "/docs/cast", icon: "broadcast", title: "docs.cast_to_a_display", text: "docs.show_your_deck_on_a_nest", group: "start" },
 	{

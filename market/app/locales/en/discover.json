@@ -58,7 +58,7 @@
 	"discover.can_it_stay_on_all_day": "Can it stay on all day?",
 	"discover.yes_with_the_companion_app_choose": "Yes, with the Companion app. Choose Dedicated screen and it stays on while plugged in, then dims to black when nobody touches it. You set its brightness and standby from your PC.",
 	"discover.does_it_work_on_an_iphone": "Does it work on an iPhone or iPad?",
-	"discover.yes_in_safari_there_is_no": "Yes, in Safari. There is no iOS app, so you open the address DashHub shows and allow the device once. [See the browser guide](/docs/browser).",
+	"discover.yes_in_safari_there_is_no": "Yes, in Safari. There is no iOS app, so you open the address DashHub shows and allow the device once. [See the iPhone and iPad guide](/docs/iphone-ipad).",
 	"discover.does_my_pc_need_to_be": "Does my PC need to be on?",
 	"discover.yes_dashhub_runs_on_your_pc": "Yes. DashHub runs on your PC and handles every action, so the screen only works while the PC is awake.",
 	"discover.do_i_need_a_stream_deck": "Do I need a Stream Deck?",

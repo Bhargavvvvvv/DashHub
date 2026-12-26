@@ -56,7 +56,7 @@
 	"docs-faq.compatible_compatibility_supported_devices_raspb": "compatible compatibilidad dispositivos admitidos raspberry pi",
 	"docs-faq.does_it_work_on_an_ipad": "¿Funciona en un iPad, un iPhone o una tablet Android?",
 	"docs-faq.yes_open_the_address_dashhub_shows": "Sí. Abre en el navegador del dispositivo la dirección que muestra DashHub y luego permite el dispositivo en el PC.",
-	"docs-faq.the_address_and_its_qr_code": "La dirección y su código QR están en Ajustes, Dispositivos. En un iPad o iPhone, añade la página a la pantalla de inicio para ocultar la barra de direcciones. La [guía del navegador](/docs/browser) explica los pasos.",
+	"docs-faq.the_address_and_its_qr_code": "La dirección y su código QR están en Ajustes, Dispositivos. En un iPad o iPhone, añade la página a la pantalla de inicio para ocultar la barra de direcciones. La [guía de iPhone y iPad](/docs/iphone-ipad) explica los pasos.",
 	"docs-faq.on_android_the_free_companion_app": "En Android, la app gratuita [Companion](/docs/android) se encarga de la pantalla completa, el brillo y el modo de espera.",
 	"docs-faq.ios_safari": "ios safari",
 	"docs-faq.what_does_the_android_app_add": "¿Qué aporta la app de Android?",

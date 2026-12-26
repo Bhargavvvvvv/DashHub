@@ -56,7 +56,7 @@
 	"docs-faq.compatible_compatibility_supported_devices_raspb": "compatible compatibilité appareils pris en charge raspberry pi",
 	"docs-faq.does_it_work_on_an_ipad": "Ça marche sur un iPad, un iPhone ou une tablette Android ?",
 	"docs-faq.yes_open_the_address_dashhub_shows": "Oui. Ouvre l'adresse affichée par DashHub dans le navigateur de l'appareil, puis autorise l'appareil sur le PC.",
-	"docs-faq.the_address_and_its_qr_code": "L'adresse et son QR code sont dans Réglages, Appareils. Sur iPad ou iPhone, ajoute la page à l'écran d'accueil pour masquer la barre d'adresse. Le [guide navigateur](/docs/browser) détaille les étapes.",
+	"docs-faq.the_address_and_its_qr_code": "L'adresse et son QR code sont dans Réglages, Appareils. Sur iPad ou iPhone, ajoute la page à l'écran d'accueil pour masquer la barre d'adresse. Le [guide iPhone et iPad](/docs/iphone-ipad) détaille les étapes.",
 	"docs-faq.on_android_the_free_companion_app": "Sur Android, l'[appli Companion](/docs/android) gratuite gère le plein écran, la luminosité et la veille pour toi.",
 	"docs-faq.ios_safari": "ios safari apple",
 	"docs-faq.what_does_the_android_app_add": "Qu'apporte l'appli Android ?",

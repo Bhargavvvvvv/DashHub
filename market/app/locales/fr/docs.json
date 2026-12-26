@@ -1,6 +1,7 @@
 {
 	"docs.android_companion": "Android Companion",
 	"docs.pair_a_phone_or_tablet_over": "Associe un téléphone ou une tablette en Wi-Fi et fais-en un écran DashHub dédié.",
+	"docs.iphone_ipad_text": "Scanne un code, ouvre DashHub dans Safari et garde-le sur l'écran d'accueil.",
 	"docs.open_it_in_a_browser": "Ouvrir dans un navigateur",
 	"docs.use_a_tablet_an_ipad_an": "Utilise une tablette, un iPad, un Echo Show ou un second moniteur comme écran DashHub.",
 	"docs.cast_to_a_display": "Diffuser sur un écran",

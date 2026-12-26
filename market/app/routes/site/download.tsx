@@ -412,6 +412,9 @@ export default function Download({ loaderData: d }: Route.ComponentProps) {
 										{t("download.browser_setup_guide")}
 										<Icon name="arrow" size={18} />
 									</Link>
+									<Link className="button" to="/docs/iphone-ipad">
+										{t("docs.popular_ipad")}
+									</Link>
 									<a className="button" href={demoUrl()}>
 										{t("download.try_the_dashboard")}
 									</a>
