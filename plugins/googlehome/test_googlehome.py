@@ -144,8 +144,10 @@ def check_protobuf():
     config = gh.unpb(fields[1][0])
     assert config[6] == [b"turn on lamp"] and gh.unpb(config[2][0]) == {1: [2], 2: [24000], 3: [100]}
     assert gh.unpb(config[4][0]) == {2: [b"en-US"], 7: [1]} and gh.unpb(config[8][0]) == {1: [3]}
-    follow = gh.unpb(gh.unpb(gh.unpb(gh.assist_request("and now", "fr-FR", b"st"))[1][0])[4][0])
-    assert follow == {1: [b"st"], 2: [b"fr-FR"]}
+    follow = gh.unpb(gh.unpb(gh.assist_request("and now", "fr-FR", b"st"))[1][0])
+    assert follow[6] == [b"and now"] and gh.unpb(follow[4][0]) == {1: [b"st"], 2: [b"fr-FR"]}
+    for request in (config, follow):
+        assert gh.unpb(request[3][0]) == {1: [b"default"], 2: [b"default"]}
     framed = b"".join(b"\x00" + len(m).to_bytes(4, "big") + m for m in (b"ab", b"", b"cde"))
     assert gh.frames(framed) == [b"ab", b"", b"cde"]
     page = '<html><head><style>x{}</style></head><div class="show_text_content">It&#39;s 18 degrees</div><div>more</div></html>'
